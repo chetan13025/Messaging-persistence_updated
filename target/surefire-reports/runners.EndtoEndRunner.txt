@@ -1,0 +1,244 @@
+-------------------------------------------------------------------------------
+Test set: runners.EndtoEndRunner
+-------------------------------------------------------------------------------
+Tests run: 287, Failures: 48, Errors: 0, Skipped: 0, Time elapsed: 594.5 s <<< FAILURE! -- in runners.EndtoEndRunner
+ActivityTypes API testing.To verify that verify that creating new ActivityTypes -- Time elapsed: 3.925 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "activity_type" excludingEverywhere "null" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/03_activitytype.feature:10)
+
+ActivityTypes API testing.To verify that after PUT request data should get update  in DataBase -- Time elapsed: 3.927 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "activity_type" excludingEverywhere "null" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/03_activitytype.feature:26)
+
+ActivityTypes API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 3.877 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "activity_type" excludingEverywhere "null" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/03_activitytype.feature:34)
+
+Contexts API testing.To verify that creating new Contexts -- Time elapsed: 3.944 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "context" excludingEverywhere "null" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/04_context.feature:10)
+
+Contexts API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 3.877 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "context" excludingEverywhere "null" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/04_context.feature:25)
+
+Contexts API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 3.883 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "context" excludingEverywhere "null" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/04_context.feature:33)
+
+Flags API testing.To verify that creating new Flag -- Time elapsed: 3.880 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "flag" excludingEverywhere "null" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/05_flag.feature:10)
+
+Flags API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 3.863 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "flag" excludingEverywhere "null" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/05_flag.feature:25)
+
+Flags API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 3.872 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "flag" excludingEverywhere "null" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/05_flag.feature:33)
+
+FolderType API testing.To verify that creating new FolderType -- Time elapsed: 3.899 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "folder_type" excludingEverywhere "null" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/06_foldertype.feature:11)
+
+FolderType API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 3.861 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "folder_type" excludingEverywhere "null" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/06_foldertype.feature:28)
+
+FolderType API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 3.880 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "folder_type" excludingEverywhere "null" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/06_foldertype.feature:36)
+
+TransactionKey API testing.To verify that creating new TransactionKey -- Time elapsed: 3.889 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "transaction_key" excludingEverywhere "context.identifier,context.name,context.isEnabledMultiRoleFolder" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/09_transactionkey.feature:16)
+
+TransactionKey API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 3.881 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "transaction_key" excludingEverywhere "context.identifier,context.name,context.isEnabledMultiRoleFolder" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/09_transactionkey.feature:34)
+
+TransactionKey API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 3.881 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "transaction_key" excludingEverywhere "context.identifier,context.name,context.isEnabledMultiRoleFolder" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/09_transactionkey.feature:42)
+
+TransactionValue  API testing.To verify that creating new TransactionValue -- Time elapsed: 3.863 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "transaction_value" excludingEverywhere "transactionKey.keyValue,transactionKey.context.id,transactionKey.context.identifier,transactionKey.context.name,transactionKey.context.isEnabledMultiRoleFolder" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/10_transactionvalue.feature:22)
+
+TransactionValue  API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 3.864 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "transaction_value" excludingEverywhere "transactionKey.keyValue,transactionKey.context.id,transactionKey.context.identifier,transactionKey.context.name,transactionKey.context.isEnabledMultiRoleFolder" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/10_transactionvalue.feature:39)
+
+TransactionValue  API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 3.870 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "transaction_value" excludingEverywhere "transactionKey.keyValue,transactionKey.context.id,transactionKey.context.identifier,transactionKey.context.name,transactionKey.context.isEnabledMultiRoleFolder" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/10_transactionvalue.feature:47)
+
+Folder API testi ng.To verify that creating new Folder -- Time elapsed: 3.878 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "folder" excludingEverywhere "folderType.label,folderType.value" excludeFromRequest "id,removed"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/11_folder.feature:16)
+
+Folder API testi ng.To verify that after PUt request data should get update in DataBase -- Time elapsed: 3.864 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "folder" excludingEverywhere "folderType.label,folderType.value" excludeFromRequest "id,removed"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/11_folder.feature:32)
+
+Folder API testi ng.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 3.862 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "folder" excludingEverywhere "folderType.label,folderType.value" excludeFromRequest "id,removed"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/11_folder.feature:40)
+
+FolderRole API testing.To verify that creating new FolderType -- Time elapsed: 3.862 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "folder_type" excludingEverywhere "null" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/12_folderrole.feature:11)
+
+FolderRole API testing.To verify that creating new Folder -- Time elapsed: 3.864 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "folder" excludingEverywhere "folderType.label,folderType.value" excludeFromRequest "id,removed"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/12_folderrole.feature:18)
+
+FolderRole API testing.To verify  creating new FolderRole -- Time elapsed: 3.876 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "folder_role" excludingEverywhere "folder.removed,folder.parentFolderId,folder.hasChildren,folder.scope,folder.name,folder.nextFolderId,folder.userId,folder.folderType.id,folder.folderType.label,folder.folderType.value" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/12_folderrole.feature:25)
+
+FolderRole API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 3.856 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "folder_role" excludingEverywhere "folder.removed,folder.parentFolderId,folder.hasChildren,folder.scope,folder.name,folder.nextFolderId,folder.userId,folder.folderType.id,folder.folderType.label,folder.folderType.value" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/12_folderrole.feature:41)
+
+FolderRole API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 3.866 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "folder_role" excludingEverywhere "folder.removed,folder.parentFolderId,folder.hasChildren,folder.scope,folder.name,folder.nextFolderId,folder.userId,folder.folderType.id,folder.folderType.label,folder.folderType.value" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/12_folderrole.feature:48)
+
+MetadataValue API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 3.931 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "metadata_value" excludingEverywhere "metadataKey.context,metadataKey.keyValue,metadataKey.metadataValueId,metadataMessageDataId,activityActionId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/17_metadatavalue.feature:34)
+
+MetadataValue API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 3.884 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "metadata_value" excludingEverywhere "metadataKey.context,metadataKey.keyValue,metadataKey.metadataValueId,metadataMessageDataId,activityActionId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/17_metadatavalue.feature:41)
+
+ActivityAction API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 3.873 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "activity_action" excludingEverywhere "activityValue.activityType,activityValue.isOnlyUserId,activityValue.value,activityValue.activityActionId,metadataValue.metadataKey,metadataValue.metadataDate,metadataValue.parentValueId,metadataValue.value,metadataValue.metadataMessageDataId,metadataValue.activityActionId,activityUserId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/20_activityaction.feature:51)
+
+ActivityAction API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 3.869 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "activity_action" excludingEverywhere "activityValue.activityType,activityValue.isOnlyUserId,activityValue.value,activityValue.activityActionId,metadataValue.metadataKey,metadataValue.metadataDate,metadataValue.parentValueId,metadataValue.value,metadataValue.metadataMessageDataId,metadataValue.activityActionId,activityUserId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/20_activityaction.feature:58)
+
+ActivityUser API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 3.854 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "activity_user" excludingEverywhere "activityAction.activityValue,activityAction.metadataValue,activityAction.identifier,activityAction.isCurrent,activityAction.label,activityAction.actionDate,activityAction.activityUserId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/21_activityuser.feature:57)
+
+ActivityUser API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 3.848 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "activity_user" excludingEverywhere "activityAction.activityValue,activityAction.metadataValue,activityAction.identifier,activityAction.isCurrent,activityAction.label,activityAction.actionDate,activityAction.activityUserId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/21_activityuser.feature:65)
+
+Message API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 3.859 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "message" excludingEverywhere "sender.aliasName,sender.groupSenderId,sender.roleName,sender.contextId,sender.entityId,sender.type,sender.senderUserId,sender.messageId,messageId,transactionMessageDataId,customTemplateId,messageFolderId,parent_message_id" excludeFromRequest "id,createdDate"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/22_message.feature:34)
+
+Message API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 3.854 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "message" excludingEverywhere "sender.aliasName,sender.groupSenderId,sender.roleName,sender.contextId,sender.entityId,sender.type,sender.senderUserId,sender.messageId,messageId,transactionMessageDataId,customTemplateId,messageFolderId,parent_message_id" excludeFromRequest "id,createdDate"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/22_message.feature:41)
+
+MessageFolder API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 3.845 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "message_folder" excludingEverywhere "flag.codeColor,flag.name,flag.messageFolderId,message.sender,message.messageId,message.actionType,message.createdDate,message.statusType,message.conversationId,message.subject,message.attachmentsCounter,message.body,message.transactionMessageDataId,message.customTemplateId,message.messageFolderId,folder.folderType,folder.removed,folder.parentFolderId,folder.hasChildren,folder.scope,folder.name,folder.nextFolderId,folder.userId,folder.folderRoleId,folder.recentFolderId,folder.messageFolderId,folder.referenceLastOpenMessageId,folder.userConversationId,referenceLastOpenMessageId,userConversationId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/23_messagefolder.feature:60)
+
+MessageFolder API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 3.857 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "message_folder" excludingEverywhere "flag.codeColor,flag.name,flag.messageFolderId,message.sender,message.messageId,message.actionType,message.createdDate,message.statusType,message.conversationId,message.subject,message.attachmentsCounter,message.body,message.transactionMessageDataId,message.customTemplateId,message.messageFolderId,folder.folderType,folder.removed,folder.parentFolderId,folder.hasChildren,folder.scope,folder.name,folder.nextFolderId,folder.userId,folder.folderRoleId,folder.recentFolderId,folder.messageFolderId,folder.referenceLastOpenMessageId,folder.userConversationId,referenceLastOpenMessageId,userConversationId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/23_messagefolder.feature:67)
+
+MetadataMessageData API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 3.861 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "metadata_message_data" excludingEverywhere "metadataValue.metadataKey,metadataValue.metadataDate,metadataValue.parentValueId,metadataValue.value,metadataValue.metadataMessageDataId,metadataValue.activityActionId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/26_metadatamessagedata.feature:39)
+
+MetadataMessageData API testing.To verify that afrer PATCH request data should get update in DataBase -- Time elapsed: 3.852 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "metadata_message_data" excludingEverywhere "metadataValue.metadataKey,metadataValue.metadataDate,metadataValue.parentValueId,metadataValue.value,metadataValue.metadataMessageDataId,metadataValue.activityActionId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/26_metadatamessagedata.feature:46)
+
+RecentFolder API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 3.849 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "recent_folder" excludingEverywhere "folder.folderType,folder.removed,folder.parentFolderId,folder.hasChildren,folder.scope,folder.name,folder.nextFolderId,folder.userId,folder.folderRoleId,folder.recentFolderId,folder.messageFolderId,folder.referenceLastOpenMessageId,folder.userConversationId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/27_recentfolder.feature:34)
+
+RecentFolder API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 3.858 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "recent_folder" excludingEverywhere "folder.folderType,folder.removed,folder.parentFolderId,folder.hasChildren,folder.scope,folder.name,folder.nextFolderId,folder.userId,folder.folderRoleId,folder.recentFolderId,folder.messageFolderId,folder.referenceLastOpenMessageId,folder.userConversationId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/27_recentfolder.feature:41)
+
+ReferenceLastOpenMessage API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 3.856 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "reference_last_open_message" excludingEverywhere "folder.folderType,folder.removed,folder.parentFolderId,folder.hasChildren,folder.scope,folder.name,folder.nextFolderId,folder.userId,folder.folderRoleId,folder.recentFolderId,folder.messageFolderId,folder.referenceLastOpenMessageId,folder.userConversationId,messageFolder.flag,messageFolder.message,messageFolder.folder,messageFolder.toGroupId,messageFolder.conversationId,messageFolder.sourceFolderId,messageFolder.lockedByUserId,messageFolder.forwardedBy,messageFolder.foreverRemoved,messageFolder.contextId,messageFolder.userId,messageFolder.subjectConversationId,messageFolder.forwardDate,messageFolder.inOutType,messageFolder.createdDate,messageFolder.removed,messageFolder.isLocked,messageFolder.roleName,messageFolder.wasRead,messageFolder.referenceLastOpenMessageId,messageFolder.userConversationId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/29_referencelastopenmessage.feature:60)
+
+ReferenceLastOpenMessage API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 3.840 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "reference_last_open_message" excludingEverywhere "folder.folderType,folder.removed,folder.parentFolderId,folder.hasChildren,folder.scope,folder.name,folder.nextFolderId,folder.userId,folder.folderRoleId,folder.recentFolderId,folder.messageFolderId,folder.referenceLastOpenMessageId,folder.userConversationId,messageFolder.flag,messageFolder.message,messageFolder.folder,messageFolder.toGroupId,messageFolder.conversationId,messageFolder.sourceFolderId,messageFolder.lockedByUserId,messageFolder.forwardedBy,messageFolder.foreverRemoved,messageFolder.contextId,messageFolder.userId,messageFolder.subjectConversationId,messageFolder.forwardDate,messageFolder.inOutType,messageFolder.createdDate,messageFolder.removed,messageFolder.isLocked,messageFolder.roleName,messageFolder.wasRead,messageFolder.referenceLastOpenMessageId,messageFolder.userConversationId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/29_referencelastopenmessage.feature:67)
+
+TransactionMessageData API testing.To verify that afrer PUT request data should get update in DataBase -- Time elapsed: 3.854 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "transaction_message_data" excludingEverywhere "transactionValue.transactionKey,transactionValue.value,transactionValue.transactionMessageDataId,message.sender,message.messageId,message.actionType,message.createdDate,message.statusType,message.conversationId,message.subject,message.attachmentsCounter,message.body,message.transactionMessageDataId,message.customTemplateId,message.messageFolderId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/31_transactionmessagedata.feature:53)
+
+TransactionMessageData API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 3.843 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "transaction_message_data" excludingEverywhere "transactionValue.transactionKey,transactionValue.value,transactionValue.transactionMessageDataId,message.sender,message.messageId,message.actionType,message.createdDate,message.statusType,message.conversationId,message.subject,message.attachmentsCounter,message.body,message.transactionMessageDataId,message.customTemplateId,message.messageFolderId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/31_transactionmessagedata.feature:60)
+
+UserConversation API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 3.838 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "user_conversation" excludingEverywhere "folder.folderType,folder.removed,folder.parentFolderId,folder.hasChildren,folder.scope,folder.name,folder.nextFolderId,folder.userId,folder.folderRoleId,folder.recentFolderId,folder.messageFolderId,folder.referenceLastOpenMessageId,folder.userConversationId,messageFolder.flag,messageFolder.message,messageFolder.folder,messageFolder.toGroupId,messageFolder.conversationId,messageFolder.sourceFolderId,messageFolder.lockedByUserId,messageFolder.forwardedBy,messageFolder.foreverRemoved,messageFolder.contextId,messageFolder.userId,messageFolder.subjectConversationId,messageFolder.forwardDate,messageFolder.inOutType,messageFolder.createdDate,messageFolder.removed,messageFolder.isLocked,messageFolder.roleName,messageFolder.wasRead,messageFolder.referenceLastOpenMessageId,messageFolder.userConversationId" excludeFromRequest "id,createdDate,removed"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/32_userconversation.feature:66)
+
+UserConversation API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 3.840 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "user_conversation" excludingEverywhere "folder.folderType,folder.removed,folder.parentFolderId,folder.hasChildren,folder.scope,folder.name,folder.nextFolderId,folder.userId,folder.folderRoleId,folder.recentFolderId,folder.messageFolderId,folder.referenceLastOpenMessageId,folder.userConversationId,messageFolder.flag,messageFolder.message,messageFolder.folder,messageFolder.toGroupId,messageFolder.conversationId,messageFolder.sourceFolderId,messageFolder.lockedByUserId,messageFolder.forwardedBy,messageFolder.foreverRemoved,messageFolder.contextId,messageFolder.userId,messageFolder.subjectConversationId,messageFolder.forwardDate,messageFolder.inOutType,messageFolder.createdDate,messageFolder.removed,messageFolder.isLocked,messageFolder.roleName,messageFolder.wasRead,messageFolder.referenceLastOpenMessageId,messageFolder.userConversationId" excludeFromRequest "id,createdDate,removed"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/32_userconversation.feature:73)
+
+CustomTemplate API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 3.847 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "custom_template" excludingEverywhere "messagesender,messagemessageid,messageactiontype,messagecreateddate,messagestatustype,messageconversationid,messagesubject,messageattachmentscounter,messagebody,messagetransactionmessagedataid,messagecustomtemplateid,messagemessagefolderid" excludeFromRequest "id,createddate"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/36_customtemplate.feature:44)
+
+CustomTemplate API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 3.871 s <<< FAILURE!
+java.lang.AssertionError: API ↔ DB validation failed.
+	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
+	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "custom_template" excludingEverywhere "messagesender,messagemessageid,messageactiontype,messagecreateddate,messagestatustype,messageconversationid,messagesubject,messageattachmentscounter,messagebody,messagetransactionmessagedataid,messagecustomtemplateid,messagemessagefolderid" excludeFromRequest "id,createddate"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/36_customtemplate.feature:52)
+
