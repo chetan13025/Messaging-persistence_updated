@@ -617,7 +617,14 @@ public class ApiDataValidator {
         if(v.startsWith("[B@")) return "1";
         if(v.equalsIgnoreCase("true")) return "1";
         if(v.equalsIgnoreCase("false")) return "0";
-        if(v.contains("T")) return v.replace("T"," ").split("[+Z]")[0];
+//        if(v.contains("T")) return v.replace("T"," ").split("[+Z]")[0];
+        if(v.matches(".*\\d{2}:\\d{2}:\\d{2}\\.\\d+.*")){
+            v = v.replaceAll("\\.\\d+", "");
+        }
+
+        // Handle ISO timestamps
+        if(v.contains("T"))
+            return v.replace("T"," ").split("[+Z]")[0];
         return v.trim();
     }
 

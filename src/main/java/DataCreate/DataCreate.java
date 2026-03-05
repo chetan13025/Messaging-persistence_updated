@@ -77,19 +77,41 @@ public class DataCreate {
 	}
 
 	public static String generateTransactionKeyJson(int contextId) {
+		String identifier = "ID_" + faker.number().digits(5);
+		String name = faker.company().industry();
+		boolean isEnabledMultiRoleFolder = faker.bool().bool();
 
 		String keyValue = faker.lorem().word() + "_" + faker.number().digits(3);
 
-		return "{\n" + "  \"keyValue\": \"" + keyValue + "\",\n" + "  \"context\": {\n" + "      \"id\": " + contextId
+		return "{\n" + "  \"keyValue\": \"" + keyValue + "\",\n" + "  \"context\": {\n" + "      \"id\": " + contextId +",\n"
+				+  "  \"identifier\": \"" + identifier + "\",\n" + "  \"name\": \"" + name + "\",\n"
+				+ "  \"isEnabledMultiRoleFolder\": " + isEnabledMultiRoleFolder
 				+ "\n" + "  }\n" + "}";
 	}
 
-	public static String generateTransactionValueJson(int transactionKeyId) {
-
+	public static String generateTransactionValueJson(int transactionKeyId, int contextId ) {
+		String identifier = "ID_" + faker.number().digits(5);
 		String value = faker.lorem().word() + "_" + faker.number().digits(3);
+		String keyValue = faker.lorem().word() + "_" + faker.number().digits(3);
+		String name = faker.company().industry();
+		boolean isEnabledMultiRoleFolder = faker.bool().bool();
+		return "{\n" + "  \"value\": \"" + value + "\",\n" + "  \"transactionKey\": {\n" + "      \"id\": "
+				+ transactionKeyId + ",\n" + "  \"keyValue\": \"" + keyValue +"\",\n"+  
+				"  \"context\": {\n" + "      \"id\": " + contextId +",\n"
+				+  "  \"identifier\": \"" + identifier + "\",\n"+ "  \"name\": \"" + name + "\",\n"
+						+ "  \"isEnabledMultiRoleFolder\": " + isEnabledMultiRoleFolder +"\n"
+				+ " }\n"+ " }\n" + " }";
+	}
+	public static String generateTransactionValuePUTJson(int transactionKeyId, int contextId ) {
+		String identifier = "ID_" + faker.number().digits(5);
+		String value = faker.lorem().word() + "_" + faker.number().digits(3);
+		String keyValue = faker.lorem().word() + "_" + faker.number().digits(3);
 
 		return "{\n" + "  \"value\": \"" + value + "\",\n" + "  \"transactionKey\": {\n" + "      \"id\": "
-				+ transactionKeyId + "\n" + "  }\n" + "}";
+				+ transactionKeyId + ",\n" + "  \"keyValue\": \"" + keyValue +"\"\n"+ " }," +
+				"  \"context\": {\n" + "      \"id\": " + contextId +",\n"
+				+  "  \"identifier\": \"" + identifier + ",\"\n"
+				+ " },\n"+ " \"context_id\" : " +contextId +"\n"+" }";
 	}
 
 	public static String generateFolderJson(int folderTypeId) {
@@ -97,6 +119,8 @@ public class DataCreate {
 		String name = faker.app().name() + "_" + faker.number().digits(3);
 		String scope = faker.options().option("AUTOMATED", "EXTERNAL", "PRIMARY", "DEFAULT");
 		String userId = "usr_" + faker.number().digits(5);
+		String value = faker.lorem().word() + "_" + faker.number().digits(3);
+		String label = faker.company().catchPhrase();
 		int parentFolderId = faker.number().numberBetween(1000, 9999);
 		boolean hasChildren = faker.bool().bool();
 		int nextFolderId = faker.number().numberBetween(1000, 9999);
@@ -104,16 +128,70 @@ public class DataCreate {
 		return "{\n" + "  \"name\": \"" + name + "\",\n" + "  \"scope\": \"" + scope + "\",\n" + "  \"userId\": \""
 				+ userId + "\",\n" + "  \"parentFolderId\": " + parentFolderId + ",\n" + "  \"hasChildren\": "
 				+ hasChildren + ",\n" + "  \"nextFolderId\": " + nextFolderId + ",\n" + "  \"folderType\": {\n"
-				+ "      \"id\": " + folderTypeId + "\n" + "  }\n" + "}";
+				+ "      \"id\": " + folderTypeId + ",\n" + "      \"value\": \"" + value + "\",\n" +"      \"label\": \"" + label + "\"\n  }\n" + "}";
 	}
 
-	public static String generateFolderRoleJson(int folderId) {
+//	public static String generateFolderRoleJson(int folderId, int folderTypeId) {
+//
+//	   
+//	    String scope = faker.options().option("AUTOMATED", "EXTERNAL", "PRIMARY", "DEFAULT");
+//	    String name = faker.app().name() + "_" + faker.number().digits(3);
+//	    String userId = "usr_" + faker.number().digits(5);
+//	    String roleName = faker.job().position();
+//	    String value = faker.lorem().word() + "_" + faker.number().digits(3);
+//
+//	    return "{\n"
+//	            + "  \"roleName\": \"" + roleName + "\",\n"
+//	            + "  \"folder\": {\n"
+//	            + "    \"id\": " + folderId + ",\n"
+//	            + "    \"folderType\": {\n"
+//	            + "      \"id\": " + folderTypeId + ",\n"
+//	            +"       \"value\": \"" + value + "\"\n"
+//	            + "    },\n"
+//	            + "    \"scope\": \"" + scope + "\",\n"
+//	            + "    \"name\": \"" + name + "\",\n"
+//	            + "    \"userId\": \"" + userId + "\"\n"
+//	            + "  }\n"
+//	            + "}";
+//	}
+	public static String generateFolderRoleJson(int folderId, int folderTypeId) {
 
-		String roleName = faker.job().position(); // random role name
+	    
+	    String value = faker.lorem().word() + "_" + faker.number().digits(3);
+	    String name = faker.app().name() + "_" + faker.number().digits(3);
+	    String userId = "usr_" + faker.number().digits(5);
+	    String roleName = faker.job().position();
+	    String scope = faker.options().option("EXTERNAL", "PRIMARY", "DEFAULT");
+	    String label = faker.company().catchPhrase();
+	    int parentFolderId = faker.number().numberBetween(1000, 9999);
+	    boolean hasChildren = faker.bool().bool();
+	    int nextFolderId = faker.number().numberBetween(1000, 9999);
 
-		return "{\n" + "  \"roleName\": \"" + roleName + "\",\n" + "  \"folder\": {\n" + "    \"id\": " + folderId
-				+ "\n" + "  }\n" + "}";
+
+	    return "{\n"
+	            + "  \"folder\": {\n"
+	            + "    \"id\": " + folderId + ",\n"
+	            + "    \"folderType\": {\n"
+	            + "      \"id\": " + folderTypeId + ",\n"
+	            + "      \"label\": \""+ label + "\",\n"
+	            + "      \"value\": \"" + value + "\"\n"
+	            + "    },\n"
+	            + "    \"folderType_id\": " + folderTypeId + ",\n"
+	            + "    \"removed\": false,\n"
+	            + "    \"parentFolderId\": "+ parentFolderId + ",\n"
+	            + "    \"hasChildren\": "+ hasChildren + ",\n"
+	            + "    \"scope\": \"" + scope + "\",\n"
+	            + "    \"name\": \"" + name + "\",\n"
+	            + "    \"nextFolderId\": "+ nextFolderId + ",\n"
+	            + "    \"userId\": \"" + userId + "\"\n"
+	            + "  },\n"
+	            + "  \"folder_id\": " + folderId + ",\n"
+	            + "  \"roleName\": \"" + roleName + "\"\n"
+	            + "}";
 	}
+	
+	
+	
 
 	public static String generateSendersJson(int contextId) {
 
@@ -151,22 +229,41 @@ public class DataCreate {
 	public static String generateMetadataKeyJson(int contextId) {
 
 		String keyValue = "key_" + faker.number().digits(6);
+		String identifier = "ID_" + faker.number().digits(5);
+		String name = faker.company().industry();
+		boolean isEnabledMultiRoleFolder = faker.bool().bool();
 
-		return "{\n" + "  \"context\": {\n" + "    \"id\": " + contextId + "\n" + "  },\n" + "  \"keyValue\": \""
+		return "{\n" + "  \"context\": {\n" + "    \"id\": " + contextId + ",\n" + "  \"identifier\": \"" + identifier + "\",\n" + "  \"name\": \"" + name + "\",\n"
+		+ "  \"isEnabledMultiRoleFolder\": " + isEnabledMultiRoleFolder + "\n"+ "  },\n" + "  \"keyValue\": \""
 				+ keyValue + "\"\n" + "}";
 	}
 
-	public static String generateMetadataValueJson(int metadataKeyId) {
+	public static String generateMetadataValueJson(int metadataKeyId, int contextId) {
 
 		int parentValueId = faker.number().numberBetween(1000, 9999);
 		String metadataDate = faker.date().past(15000, java.util.concurrent.TimeUnit.DAYS).toInstant().toString();// random
-
+		String keyValue = "key_" + faker.number().digits(6);
 		String value = faker.lorem().word();
-
-		return "{\n" + "  \"metadataKey\": {\n" + "    \"id\": " + metadataKeyId + "\n" + "  },\n"
-				+ "  \"metadataDate\": \"" + metadataDate + "\",\n" + "  \"parentValueId\": " + parentValueId + ",\n"
-				+ "  \"value\": \"" + value + "\"\n" + "}";
-	}
+		String identifier = "ID_" + faker.number().digits(5);
+		String name = faker.company().industry();
+		return "{\n"
+        + "  \"metadataKey\": {\n"
+        + "    \"id\": " + metadataKeyId + ",\n"
+        + "    \"context\": {\n"
+        + "      \"id\": " + contextId + ",\n"
+        + "      \"identifier\": \"" + identifier + "\",\n"
+        + "      \"name\": \"" + name + "\",\n"
+        + "      \"isEnabledMultiRoleFolder\": false\n"
+        + "    },\n"
+        + "    \"context_id\": " + contextId + ",\n"
+        + "    \"keyValue\": \"" + keyValue + "\"\n"
+        + "  },\n"
+        + "  \"metadataKey_id\": " + metadataKeyId + ",\n"
+        + "  \"metadataDate\": \"" + metadataDate + "\",\n"
+        + "  \"parentValueId\": " + parentValueId + ",\n"
+        + "  \"value\": \"" + value + "\"\n"
+        + "}";
+}
 
 	public static String generateMetadataGroupJson() {
 
@@ -179,36 +276,130 @@ public class DataCreate {
 	public static String generateActivityValueJson(int activityTypeId) {
 
 		boolean isOnlyUserId = faker.bool().bool();
-		String value = faker.lorem().word();
-
-		return "{\n" + "  \"activityType\": {\n" + "    \"id\": " + activityTypeId + "\n" + "  },\n"
-				+ "  \"isOnlyUserId\": " + isOnlyUserId + ",\n" + "  \"value\": \"" + value + "\"\n" + "}";
-	}
-
-	public static String generateActivityActionJson(int activityValueId, int metadataValueId) {
+		String value ="value_" +faker.lorem().word();
+		int contextId = faker.number().numberBetween(1000, 9000);
+		String name = faker.app().name();
+		return "{\n"
+        + "  \"activityType\": {\n"
+        + "    \"id\": " + activityTypeId + ",\n"
+        + "    \"name\": \"" + name + "\",\n"
+        + "    \"contextId\": " + contextId + "\n"
+        + "  },\n"
+        + "  \"activityType_id\": " + activityTypeId + ",\n"
+        + "  \"isOnlyUserId\": true,\n"
+        + "  \"value\": \"" + value + "\"\n"
+        + "}";
+}
+	public static String generateActivityActionJson(int activityValueId, int metadataValueId, int activityTypeId, int metadataKeyId,int contextId) {
 
 		String identifier = "act_" + faker.number().digits(6);
 		boolean isCurrent = faker.bool().bool();
 		String label = faker.lorem().word();
-
+		String activityName = faker.app().name();
+		 String activityValue ="value_"+ faker.lorem().word();
+		 String contextName = faker.company().name();
+		 int parentValueId = faker.number().numberBetween(100, 900);
 		String actionDate = faker.date().past(15000, java.util.concurrent.TimeUnit.DAYS).toInstant().toString();
+		String metadataDate = faker.date().past(15000, java.util.concurrent.TimeUnit.DAYS).toInstant().toString();
+		return "{\n"
+        + "  \"activityValue\": {\n"
+        + "    \"id\": " + activityValueId + ",\n"
+        + "    \"activityType\": {\n"
+        + "      \"id\": " + activityTypeId + ",\n"
+        + "      \"name\": \"" + activityName + "\",\n"
+        + "      \"contextId\": " + contextId + "\n"
+        + "    },\n"
+        + "    \"activityType_id\": " + activityTypeId + ",\n"
+        + "    \"isOnlyUserId\": true,\n"
+        + "    \"value\": \"" + activityValue + "\"\n"
+        + "  },\n"
+        + "  \"activityValue_id\": " + activityValueId + ",\n"
+        + "  \"metadataValue\": {\n"
+        + "    \"id\": " + metadataValueId + ",\n"
+        + "    \"metadataKey\": {\n"
+        + "      \"id\": " + metadataKeyId + ",\n"
+        + "      \"context\": {\n"
+        + "        \"id\": " + contextId + ",\n"
+        + "        \"identifier\": \"" + identifier + "\",\n"
+        + "        \"name\": \"" + contextName + "\",\n"
+        + "        \"isEnabledMultiRoleFolder\": false\n"
+        + "      },\n"
+        + "      \"context_id\": " + contextId + ",\n"
+        + "      \"keyValue\": \"" + activityValue + "\"\n"
+        + "    },\n"
+        + "    \"metadataKey_id\": " + metadataKeyId + ",\n"
+        + "    \"metadataDate\": \"" + metadataDate + "\",\n"
+        + "    \"parentValueId\": " + parentValueId + ",\n"
+        + "    \"value\": \"" + activityValue + "\"\n"
+        + "  },\n"
+        + "  \"metadataValue_id\": " + metadataValueId + ",\n"
+        + "  \"identifier\": \"" + identifier + "\",\n"
+        + "  \"isCurrent\": true,\n"
+        + "  \"label\": \"" + label + "\",\n"
+        + "  \"actionDate\": \"" + actionDate + "\"\n"
+        + "}";
+}
 
-		return "{\n" + "  \"activityValue\": {\n" + "    \"id\": " + activityValueId + "\n" + "  },\n"
-				+ "  \"metadataValue\": {\n" + "    \"id\": " + metadataValueId + "\n" + "  },\n"
-				+ "  \"identifier\": \"" + identifier + "\",\n" + "  \"isCurrent\": " + isCurrent + ",\n"
-				+ "  \"label\": \"" + label + "\",\n" + "  \"actionDate\": \"" + actionDate + "\"\n" + "}";
-	}
-
-	public static String generateActivityUserJson(int activityActionId) {
+	public static String generateActivityUserJson(int activityActionId, int activityValueId, int activityTypeId,int contextId, int metadataValueId, int metadataKeyId ) {
 
 		String roleName = faker.job().position();
 		String userType = faker.options().option("SOURCE_USER", "TARGET_USER"); // constant as per API
 		String userId = "usr_" + faker.number().digits(6);
-
-		return "{\n" + "  \"activityAction\": {\n" + "    \"id\": " + activityActionId + "\n" + "  },\n"
-				+ "  \"roleName\": \"" + roleName + "\",\n" + "  \"userType\": \"" + userType + "\",\n"
-				+ "  \"userId\": \"" + userId + "\"\n" + "}";
-	}
+		String activityName = "DHI_"+faker.app().name();
+		 String activityValue ="Value_"+ faker.lorem().word();
+		 String contextIdentifier = "Context"+faker.lorem().word();
+		 String contextName = faker.company().name();
+		 String keyValue = faker.lorem().word();
+		 String metadataDate = faker.date().past(15000, java.util.concurrent.TimeUnit.DAYS).toInstant().toString();
+		 String metadataValue = faker.lorem().word();
+		 String identifier = faker.lorem().word();
+		    String label = faker.lorem().word();
+		    String actionDate = faker.date().past(15000, java.util.concurrent.TimeUnit.DAYS).toInstant().toString();
+		return "{\n"
+        + "  \"activityAction\": {\n"
+        + "    \"id\": " + activityActionId + ",\n"
+        + "    \"activityValue\": {\n"
+        + "      \"id\": " + activityValueId + ",\n"
+        + "      \"activityType\": {\n"
+        + "        \"id\": " + activityTypeId + ",\n"
+        + "        \"name\": \"" + activityName + "\",\n"
+        + "        \"contextId\": " + contextId + "\n"
+        + "      },\n"
+        + "      \"activityType_id\": " + activityTypeId + ",\n"
+        + "      \"isOnlyUserId\": false,\n"
+        + "      \"value\": \"" + activityValue + "\"\n"
+        + "    },\n"
+        + "    \"activityValue_id\": " + activityValueId + ",\n"
+        + "    \"metadataValue\": {\n"
+        + "      \"id\": " + metadataValueId + ",\n"
+        + "      \"metadataKey\": {\n"
+        + "        \"id\": " + metadataKeyId + ",\n"
+        + "        \"context\": {\n"
+        + "          \"id\": " + contextId + ",\n"
+        + "          \"identifier\": \"" + contextIdentifier + "\",\n"
+        + "          \"name\": \"" + contextName + "\",\n"
+        + "          \"isEnabledMultiRoleFolder\": false\n"
+        + "        },\n"
+        + "        \"context_id\": " + contextId + ",\n"
+        + "        \"keyValue\": \"" + keyValue + "\"\n"
+        + "      },\n"
+        + "      \"metadataKey_id\": " + metadataKeyId + ",\n"
+        + "      \"metadataDate\": \"" + metadataDate + "\",\n"
+        + "      \"parentValueId\": " + faker.number().numberBetween(1000, 9000) + ",\n"
+        + "      \"value\": \"" + metadataValue + "\"\n"
+        + "    },\n"
+        + "    \"metadataValue_id\": " + metadataValueId + ",\n"
+        + "    \"identifier\": \"" + identifier + "\",\n"
+        + "    \"isCurrent\": true,\n"
+        + "    \"label\": \"" + label + "\",\n"
+        + "    \"actionDate\": \"" + actionDate + "\"\n"
+        + "  },\n"
+        + "  \"activityAction_id\": " + activityActionId + ",\n"
+        + "  \"roleName\": \"" + roleName + "\",\n"
+        + "  \"userType\": \"TARGET_USER\",\n"
+        + "  \"userId\": \"" + userId + "\"\n"
+        + "}";
+}
 
 	public static String generateMessageJson(int senderId) {
 
@@ -218,6 +409,7 @@ public class DataCreate {
 		int transactionMessageDataId = faker.number().numberBetween(1000, 9999);
 		int customTemplateId = faker.number().numberBetween(1000, 9999);
 		int messageFolderId = faker.number().numberBetween(1000, 9999);
+		
 
 		String createdDate = faker.date().past(15000, java.util.concurrent.TimeUnit.DAYS).toInstant().toString();
 		String statusType = faker.options().option("DRAFT", "SENT");
@@ -236,12 +428,11 @@ public class DataCreate {
 				+ "  \"messageFolderId\": " + messageFolderId + "\n" + "}";
 	}
 
-	public static String generateMessageFolderJson(int flagId, int messageId, int folderId) {
+	public static String generateMessageFolderJson(int flagId, int messageId, int folderId, int senderId, int contextId, int foldertypeId) {
 
 		int toGroupId = faker.number().numberBetween(1000, 9999);
 		int conversationId = faker.number().numberBetween(1000, 9999);
 		int sourceFolderId = faker.number().numberBetween(1000, 9999);
-		int contextId = faker.number().numberBetween(1000, 9999);
 		int subjectConversationId = faker.number().numberBetween(1000, 9999);
 		int referenceLastOpenMessageId = faker.number().numberBetween(1000, 9999);
 		int userConversationId = faker.number().numberBetween(1000, 9999);
@@ -250,22 +441,104 @@ public class DataCreate {
 		String forwardedBy = "usr_" + faker.number().digits(6);
 		String userId = "usr_" + faker.number().digits(6);
 		String roleName = faker.job().position();
-
+		String codeColor = faker.color().name();
+		String flagName = faker.lorem().word();
+		String aliasName = faker.name().username();
+		   String groupSenderId = "grp_" + faker.number().digits(5);
+		   String entityId = "ent_" + faker.number().digits(5);
+		   String subject = faker.options().option(
+	                "Order delay apology",
+	                "Password reset help",
+	                "Payment failed response",
+	                "Account verification message",
+	                "Delivery update notice",
+	                "Refund confirmation",
+	                "Welcome message",
+	                "Profile update reply"
+	        );
+		    String folderName = faker.app().name() + "_" + faker.number().digits(3);
+		    String folderTypeLabel = faker.app().name();
+		    String folderTypeValue = faker.lorem().word();
 		String forwardDate = faker.date().past(15000, java.util.concurrent.TimeUnit.DAYS).toInstant().toString();
 		String createdDate = faker.date().past(15000, java.util.concurrent.TimeUnit.DAYS).toInstant().toString();
-
-		return "{\n" + "  \"flag\": { \"id\": " + flagId + " },\n" + "  \"message\": { \"id\": " + messageId + " },\n"
-				+ "  \"folder\": { \"id\": " + folderId + " },\n" + "  \"toGroupId\": " + toGroupId + ",\n"
-				+ "  \"conversationId\": " + conversationId + ",\n" + "  \"sourceFolderId\": " + sourceFolderId + ",\n"
-				+ "  \"lockedByUserId\": \"" + lockedByUserId + "\",\n" + "  \"forwardedBy\": \"" + forwardedBy
-				+ "\",\n" + "  \"foreverRemoved\": true,\n" + "  \"contextId\": " + contextId + ",\n"
-				+ "  \"userId\": \"" + userId + "\",\n" + "  \"subjectConversationId\": " + subjectConversationId
-				+ ",\n" + "  \"forwardDate\": \"" + forwardDate + "\",\n" + "  \"inOutType\": \"OUT\",\n"
-				+ "  \"createdDate\": \"" + createdDate + "\",\n" + "  \"removed\": false,\n"
-				+ "  \"isLocked\": true,\n" + "  \"roleName\": \"" + roleName + "\",\n" + "  \"wasRead\": true,\n"
-				+ "  \"referenceLastOpenMessageId\": " + referenceLastOpenMessageId + ",\n"
-				+ "  \"userConversationId\": " + userConversationId + "\n" + "}";
-	}
+		
+	
+	return "{\n"
+    + "  \"flag\": {\n"
+    + "    \"id\": " + flagId + ",\n"
+    + "    \"codeColor\": \"" + codeColor + "\",\n"
+    + "    \"name\": \"" + flagName + "\"\n"
+    + "  },\n"
+    + "  \"flag_id\": " + flagId + ",\n"
+    + "  \"message\": {\n"
+    + "    \"id\": " + messageId + ",\n"
+    + "    \"sender\": {\n"
+    + "      \"id\": " + senderId + ",\n"
+    + "      \"aliasName\": \"" + aliasName + "\",\n"
+    + "      \"groupSenderId\": \"" + groupSenderId + "\",\n"
+    + "      \"roleName\": \"" + roleName + "\",\n"
+    + "      \"contextId\": " + contextId + ",\n"
+    + "      \"entityId\": \"" + entityId + "\",\n"
+    + "      \"type\": \"GROUP\"\n"
+    + "    },\n"
+    + "    \"sender_id\": " + senderId+ ",\n"
+    + "    \"parentMessage\": null,\n"
+    + "    \"message_id\": " +messageId + ",\n"
+    + "    \"actionType\": \"FORWARD\",\n"
+    + "    \"createdDate\": \"" + createdDate + "\",\n"
+    + "    \"statusType\": \"SENT\",\n"
+    + "    \"conversationId\": " + faker.number().numberBetween(1000, 9000) + ",\n"
+    + "    \"subject\": \"" + subject + "\",\n"
+    + "    \"attachmentsCounter\": " + faker.number().numberBetween(1, 10) + ",\n"
+    + "    \"body\": \"" + subject + "\"\n"
+    + "  },\n"
+    + "  \"message_id\": " + messageId + ",\n"
+    + "  \"folder\": {\n"
+    + "    \"id\": " + folderId + ",\n"
+    + "    \"folderType\": {\n"
+    + "      \"id\": " + foldertypeId + ",\n"
+    + "      \"label\": \"" + folderTypeLabel + "\",\n"
+    + "      \"value\": \"" + folderTypeValue + "\"\n"
+    + "    },\n"
+    + "    \"folderType_id\": " + foldertypeId + ",\n"
+    + "    \"removed\": false,\n"
+    + "    \"parentFolderId\": " + faker.number().numberBetween(1000, 9000) + ",\n"
+    + "    \"hasChildren\": true,\n"
+    + "    \"scope\": \"AUTOMATED\",\n"
+    + "    \"name\": \"" + folderName + "\",\n"
+    + "    \"nextFolderId\": " + faker.number().numberBetween(1000, 9000) + ",\n"
+    + "    \"userId\": \"" + userId + "\"\n"
+    + "  },\n"
+    + "  \"folder_id\": " + folderId + ",\n"
+    + "  \"toGroupId\": " + faker.number().numberBetween(1000, 9000) + ",\n"
+    + "  \"conversationId\": " + faker.number().numberBetween(1000, 9000) + ",\n"
+    + "  \"sourceFolderId\": " + faker.number().numberBetween(1000, 9000) + ",\n"
+    + "  \"lockedByUserId\": \"" + lockedByUserId + "\",\n"
+    + "  \"forwardedBy\": \"" + forwardedBy + "\",\n"
+    + "  \"foreverRemoved\": false,\n"
+    + "  \"contextId\": " + contextId + ",\n"
+    + "  \"userId\": \"" + userId + "\",\n"
+    + "  \"subjectConversationId\": " + faker.number().numberBetween(1000, 9000) + ",\n"
+    + "  \"forwardDate\": \"" + forwardDate + "\",\n"
+    + "  \"inOutType\": \"IN\",\n"
+    + "  \"createdDate\": \"" + createdDate + "\",\n"
+    + "  \"removed\": false,\n"
+    + "  \"isLocked\": false,\n"
+    + "  \"roleName\": \"" + roleName + "\",\n"
+    + "  \"wasRead\": false\n"
+    + "}";
+}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 
 	public static String generateMessageLockingJson(int messageId, int contextId) {
 
@@ -288,27 +561,77 @@ public class DataCreate {
 				+ "  \"contextId\": " + contextId + ",\n" + "  \"type\": \"" + type + "\"\n" + "}";
 	}
 
-	public static String generateMetadataMessageDataJson(int metadataValueId) {
+	public static String generateMetadataMessageDataJson(int metadataValueId, int metadataKeyId, int contextId) {
 
 		int messageId = faker.number().numberBetween(1000, 9999);
 		String metadataType = faker.options().option("SECONDARY", "MAIN");
+		String identifier = faker.lorem().word();
+		String name = faker.app().name();
+		String keyValue = faker.lorem().word();
+		String value = faker.lorem().word();
+		int parentValueId = faker.number().numberBetween(1000, 9000);
+		String metadataDate = faker.date().past(15000, java.util.concurrent.TimeUnit.DAYS).toInstant().toString();
+		return "{\n"
+        + "  \"metadataValue\": {\n"
+        + "    \"id\": " + metadataValueId + ",\n"
+        + "    \"metadataKey\": {\n"
+        + "      \"id\": " + metadataKeyId + ",\n"
+        + "      \"context\": {\n"
+        + "        \"id\": " + contextId + ",\n"
+        + "        \"identifier\": \"" + identifier + "\",\n"
+        + "        \"name\": \"" + name + "\",\n"
+        + "        \"isEnabledMultiRoleFolder\": true\n"
+        + "      },\n"
+        + "      \"context_id\": " + contextId + ",\n"
+        + "      \"keyValue\": \"" + keyValue + "\"\n"
+        + "    },\n"
+        + "    \"metadataKey_id\": " + metadataKeyId + ",\n"
+        + "    \"metadataDate\": \"" + metadataDate + "\",\n"
+        + "    \"parentValueId\": " + parentValueId + ",\n"
+        + "    \"value\": \"" + value + "\"\n"
+        + "  },\n"
+        + "  \"metadataValue_id\": " + metadataValueId + ",\n"
+        + "  \"messageId\": " + messageId + ",\n"
+        + "  \"metadataType\": \"" + metadataType + "\"\n"
+        + "}";
+}
 
-		return "{\n" + "  \"metadataValue\": {\n" + "    \"id\": " + metadataValueId + "\n" + "  },\n"
-				+ "  \"messageId\": " + messageId + ",\n" + "  \"metadataType\": \"" + metadataType + "\"\n" + "}";
-	}
-
-	public static String generateRecentFolderJson(int folderId) {
+	public static String generateRecentFolderJson(int folderId, int folderTypeId) {
 
 		String roleName = faker.job().position();
 		String label = faker.lorem().word();
 		String userId = "usr_" + faker.number().digits(6);
-
+		String folderTypeLabel = faker.app().name();
+		String folderTypeValue = faker.lorem().word();
+		int parentFolderId = faker.number().numberBetween(1000, 9000);
+		 String name = faker.app().name() + "_" + faker.number().digits(3);
+		 int nextFolderId = faker.number().numberBetween(1000, 9000);
 		String updatedDateStr = faker.date().past(15000, java.util.concurrent.TimeUnit.DAYS).toInstant().toString();
 
-		return "{\n" + "  \"folder\": { \"id\": " + folderId + " },\n" + "  \"roleName\": \"" + roleName + "\",\n"
-				+ "  \"label\": \"" + label + "\",\n" + "  \"updatedDate\": \"" + updatedDateStr + "\",\n"
-				+ "  \"userId\": \"" + userId + "\"\n" + "}";
-	}
+		return "{\n"
+        + "  \"folder\": {\n"
+        + "    \"id\": " + folderId + ",\n"
+        + "    \"folderType\": {\n"
+        + "      \"id\": " + folderTypeId + ",\n"
+        + "      \"label\": \"" + folderTypeLabel + "\",\n"
+        + "      \"value\": \"" + folderTypeValue + "\"\n"
+        + "    },\n"
+        + "    \"folderType_id\": " +folderTypeId + ",\n"
+        + "    \"removed\": true,\n"
+        + "    \"parentFolderId\": " + parentFolderId + ",\n"
+        + "    \"hasChildren\": false,\n"
+        + "    \"scope\": \"EXTERNAL\",\n"
+        + "    \"name\": \"" + name + "\",\n"
+        + "    \"nextFolderId\": " + nextFolderId + ",\n"
+        + "    \"userId\": \"" + userId + "\"\n"
+        + "  },\n"
+        + "  \"folder_id\": " +folderId + ",\n"
+        + "  \"roleName\": \"" + roleName + "\",\n"
+        + "  \"label\": \"" + label + "\",\n"
+        + "  \"updatedDate\": \"" + updatedDateStr + "\",\n"
+        + "  \"userId\": \"" + userId + "\"\n"
+        + "}";
+}
 
 	public static String generateRecipientJson(int contextId, int messageId) {
 
@@ -317,17 +640,127 @@ public class DataCreate {
 		String entityId = UUID.randomUUID().toString();
 		String level = faker.options().option("CC", "TO", "BCC");
 		String type = faker.options().option("USER", "GROUP", "ROLE");
-
-		return "{\n" + "  \"context\": { \"id\": " + contextId + " },\n" + "  \"aliasName\": \"" + aliasName + "\",\n"
-				+ "  \"level\": \"" + level + "\",\n" + "  \"roleName\": \"" + roleName + "\",\n" + "  \"messageId\": "
-				+ messageId + ",\n" + "  \"entityId\": \"" + entityId + "\",\n" + "  \"type\": \"" + type + "\"\n"
-				+ "}";
-	}
-
-	public static String generateReferenceLastOpenMessageJson(int folderId, int messageFolderId) {
-
-		return "{\n" + "  \"folder\": { \"id\": " + folderId + " },\n" + "  \"messageFolder\": { \"id\": "
-				+ messageFolderId + " }\n" + "}";
+		 String identifier = faker.lorem().word();
+		 String name = faker.app().name();
+		return "{\n"
+        + "  \"context\": {\n"
+        + "    \"id\": " + contextId + ",\n"
+        + "    \"identifier\": \"" + identifier + "\",\n"
+        + "    \"name\": \"" + name + "\",\n"
+        + "    \"isEnabledMultiRoleFolder\": false\n"
+        + "  },\n"
+        + "  \"context_id\": " + contextId + ",\n"
+        + "  \"aliasName\": \"" + aliasName + "\",\n"
+        + "  \"level\": \"" + level + "\",\n"
+        + "  \"roleName\": \"" + roleName + "\",\n"
+        + "  \"messageId\": " + messageId + ",\n"
+        + "  \"entityId\": \"" + entityId + "\",\n"
+        + "  \"type\": \"USER\"\n"
+        + "}";
+}
+	public static String generateReferenceLastOpenMessageJson(int folderId,int foldertypeId, int messageFolderId,int flagId,int messageId, int senderId) {
+		String folderTypeLabel = faker.app().name();
+	    String folderTypeValue = faker.lorem().word();
+	    String folderName = faker.app().name() + "_" + faker.number().digits(3);
+	    String userId = "usr_" + faker.number().digits(5);
+	    String codeColor = faker.color().name();
+	    String flagName = faker.lorem().word();
+	    String aliasName = faker.name().username();
+	    String groupSenderId = "grp_" + faker.number().digits(5);
+	    String roleName = faker.job().position();
+	    String entityId = "ent_" + faker.number().digits(5);
+	    String subject = faker.lorem().sentence(3);
+	    String body = faker.lorem().sentence(8);
+	    String createdDate = faker.date().past(15000, java.util.concurrent.TimeUnit.DAYS).toInstant().toString();
+	    String forwardedBy = faker.name().username();
+	    String lockedByUserId = "usr_" + faker.number().digits(5);
+	    String forwardDate = faker.date().past(15000, java.util.concurrent.TimeUnit.DAYS).toInstant().toString();
+		
+	    return "{\n"
+	            + "  \"folder\": {\n"
+	            + "    \"id\": " + folderId + ",\n"
+	            + "    \"folderType\": {\n"
+	            + "      \"id\": " + foldertypeId + ",\n"
+	            + "      \"label\": \"" + folderTypeLabel + "\",\n"
+	            + "      \"value\": \"" + folderTypeValue + "\"\n"
+	            + "    },\n"
+	            + "    \"folderType_id\": " +foldertypeId + ",\n"
+	            + "    \"removed\": false,\n"
+	            + "    \"parentFolderId\": " + faker.number().numberBetween(1000, 9000) + ",\n"
+	            + "    \"hasChildren\": false,\n"
+	            + "    \"scope\": \"EXTERNAL\",\n"
+	            + "    \"name\": \"" + folderName + "\",\n"
+	            + "    \"nextFolderId\": " + faker.number().numberBetween(1000, 9000) + ",\n"
+	            + "    \"userId\": \"" + userId + "\"\n"
+	            + "  },\n"
+	            + "  \"folder_id\": " + folderId + ",\n"
+	            + "  \"messageFolder\": {\n"
+	            + "    \"id\": " + messageFolderId + ",\n"
+	            + "    \"flag\": {\n"
+	            + "      \"id\": " + flagId + ",\n"
+	            + "      \"codeColor\": \"" + codeColor + "\",\n"
+	            + "      \"name\": \"" + flagName + "\"\n"
+	            + "    },\n"
+	            + "    \"flag_id\": " + flagId + ",\n"
+	            + "    \"message\": {\n"
+	            + "      \"id\": " + messageId + ",\n"
+	            + "      \"sender\": {\n"
+	            + "        \"id\": " + senderId + ",\n"
+	            + "        \"aliasName\": \"" + aliasName + "\",\n"
+	            + "        \"groupSenderId\": \"" + groupSenderId + "\",\n"
+	            + "        \"roleName\": \"" + roleName + "\",\n"
+	            + "        \"contextId\": " + faker.number().numberBetween(1000, 9000) + ",\n"
+	            + "        \"entityId\": \"" + entityId + "\",\n"
+	            + "        \"type\": \"USER\"\n"
+	            + "      },\n"
+	            + "      \"sender_id\": " + senderId + ",\n"
+	            + "      \"parentMessage\": null,\n"
+	            + "      \"message_id\": " + messageId + ",\n"
+	            + "      \"actionType\": \"REPLY\",\n"
+	            + "      \"createdDate\": \"" + createdDate + "\",\n"
+	            + "      \"statusType\": \"SENT\",\n"
+	            + "      \"conversationId\": " + faker.number().numberBetween(1000, 9000) + ",\n"
+	            + "      \"subject\": \"" + subject + "\",\n"
+	            + "      \"attachmentsCounter\": " + faker.number().numberBetween(1, 10) + ",\n"
+	            + "      \"body\": \"" + body + "\"\n"
+	            + "    },\n"
+	            + "    \"message_id\": " + messageId + ",\n"
+	            + "    \"folder\": {\n"
+	            + "      \"id\": " + folderId + ",\n"
+	            + "      \"folderType\": {\n"
+	            + "        \"id\": " + foldertypeId + ",\n"
+	            + "        \"label\": \"" + faker.app().name() + "\",\n"
+	            + "        \"value\": \"" + faker.lorem().word() + "\"\n"
+	            + "      },\n"
+	            + "      \"folderType_id\": " +foldertypeId + ",\n"
+	            + "      \"removed\": false,\n"
+	            + "      \"parentFolderId\": " + faker.number().numberBetween(1000, 9000) + ",\n"
+	            + "      \"hasChildren\": false,\n"
+	            + "      \"scope\": \"AUTOMATED\",\n"
+	            + "      \"name\": \"" + faker.app().name() + "_" + faker.number().digits(3) + "\",\n"
+	            + "      \"nextFolderId\": " + faker.number().numberBetween(1000, 9000) + ",\n"
+	            + "      \"userId\": \"" + userId + "\"\n"
+	            + "    },\n"
+	            + "    \"folder_id\": " + folderId + ",\n"
+	            + "    \"toGroupId\": " + faker.number().numberBetween(1000, 9000) + ",\n"
+	            + "    \"conversationId\": " + faker.number().numberBetween(1000, 9000) + ",\n"
+	            + "    \"sourceFolderId\": " + faker.number().numberBetween(1000, 9000) + ",\n"
+	            + "    \"lockedByUserId\": \"" + lockedByUserId + "\",\n"
+	            + "    \"forwardedBy\": \"" + forwardedBy + "\",\n"
+	            + "    \"foreverRemoved\": false,\n"
+	            + "    \"contextId\": " + faker.number().numberBetween(1000, 9000) + ",\n"
+	            + "    \"userId\": \"" + userId + "\",\n"
+	            + "    \"subjectConversationId\": " + faker.number().numberBetween(1000, 9000) + ",\n"
+	            + "    \"forwardDate\": \"" + forwardDate + "\",\n"
+	            + "    \"inOutType\": \"OUT\",\n"
+	            + "    \"createdDate\": \"" + createdDate + "\",\n"
+	            + "    \"removed\": false,\n"
+	            + "    \"isLocked\": true,\n"
+	            + "    \"roleName\": \"" + roleName + "\",\n"
+	            + "    \"wasRead\": false\n"
+	            + "  },\n"
+	            + "  \"messageFolder_id\": " + messageFolderId + "\n"
+	            + "}";
 	}
 
 	public static String generateRelevantMetadataJson(int metadataKeyId, int contextId) {
@@ -335,25 +768,175 @@ public class DataCreate {
 		return "{\n" + "  \"metadataKeyId\": " + metadataKeyId + ",\n" + "  \"contextId\": " + contextId + "\n" + "}";
 	}
 
-	public static String generateTransactionMessageDataJson(int transactionValueId, int messageId) {
+	public static String generateTransactionMessageDataJson(int transactionValueId, int messageId, int transactionKeyId,int contextId,int senderId) {
+		String createdDate = faker.date().past(15000, java.util.concurrent.TimeUnit.DAYS).toInstant().toString();
+		String identifier = faker.lorem().word();
+		String contextName = faker.app().name();
+	    String keyValue = faker.lorem().word();
+	    String value = faker.lorem().word();
 
-		return "{\n" + "  \"transactionValue\": {\n" + "    \"id\": " + transactionValueId + "\n" + "  },\n"
-				+ "  \"message\": {\n" + "    \"id\": " + messageId + "\n" + "  }\n" + "}";
+	    String aliasName = faker.name().username();
+	    String groupSenderId = "grp_" + faker.number().digits(5);
+	    String roleName = faker.job().position();
+	    String subject = faker.lorem().sentence(3);
+	    String body = faker.lorem().sentence(8);
+	    String entityId = "ent_" + faker.number().digits(5);
+		return "{\n"
+	            + "  \"transactionValue\": {\n"
+	            + "    \"id\": " + transactionValueId + ",\n"
+	            + "    \"transactionKey\": {\n"
+	            + "      \"id\": " + transactionKeyId + ",\n"
+	            + "      \"context\": {\n"
+	            + "        \"id\": " + contextId + ",\n"
+	            + "        \"identifier\": \"" + identifier + "\",\n"
+	            + "        \"name\": \"" + contextName + "\",\n"
+	            + "        \"isEnabledMultiRoleFolder\": true\n"
+	            + "      },\n"
+	            + "      \"context_id\": " + contextId + ",\n"
+	            + "      \"keyValue\": \"" + keyValue + "\"\n"
+	            + "    },\n"
+	            + "    \"transactionKey_id\": " + transactionKeyId + ",\n"
+	            + "    \"value\": \"" + value + "\"\n"
+	            + "  },\n"
+	            + "  \"transactionValue_id\": " + transactionValueId + ",\n"
+	            + "  \"message\": {\n"
+	            + "    \"id\": " + messageId + ",\n"
+	            + "    \"sender\": {\n"
+	            + "      \"id\": " + senderId + ",\n"
+	            + "      \"aliasName\": \"" + aliasName + "\",\n"
+	            + "      \"groupSenderId\": \"" + groupSenderId + "\",\n"
+	            + "      \"roleName\": \"" + roleName + "\",\n"
+	            + "      \"contextId\": " + faker.number().numberBetween(100, 9000) + ",\n"
+	            + "      \"entityId\": \"" + entityId + "\",\n"
+	            + "      \"type\": \"GROUP\"\n"
+	            + "    },\n"
+	            + "    \"sender_id\": " + senderId + ",\n"
+	            + "    \"parentMessage\": null,\n"
+	            + "    \"message_id\": " + messageId + ",\n"
+	            + "    \"actionType\": \"REPLY\",\n"
+	            + "    \"createdDate\": \"" + createdDate + "\",\n"
+	            + "    \"statusType\": \"SENT\",\n"
+	            + "    \"conversationId\": " + faker.number().numberBetween(1000, 9000) + ",\n"
+	            + "    \"subject\": \"" + subject + "\",\n"
+	            + "    \"attachmentsCounter\": " + faker.number().numberBetween(1, 10) + ",\n"
+	            + "    \"body\": \"" + body + "\"\n"
+	            + "  },\n"
+	            + "  \"message_id\": " + messageId + "\n"
+	            + "}";
 	}
 
-	public static String generateUserConversationJson(int folderId, int messageFolderId, int conversationId) {
+	public static String generateUserConversationJson(int folderId, int messageFolderId, int conversationId, int folderTypeId, int messageId, int falgId, int senderId,int contextId) {
 
 		int unreadMessages = faker.number().numberBetween(0, 100);
 		int messageCounter = faker.number().numberBetween(1, 200);
 		int subjectConversationId = faker.number().numberBetween(1000, 9999);
 		String conversationStatusType = faker.options().option("READ", "UNREAD");
-
-		return "{\n" + "  \"folder\": { \"id\": " + folderId + " },\n" + "  \"messageFolder\": { \"id\": "
-				+ messageFolderId + " },\n" + "  \"conversationStatusType\": \"" + conversationStatusType + "\",\n"
-				+ "  \"unreadMessages\": " + unreadMessages + ",\n" + "  \"conversationId\": " + conversationId + ",\n"
-				+ "  \"messageCounter\": " + messageCounter + ",\n" + "  \"subjectConversationId\": "
-				+ subjectConversationId + "\n" + "}";
-	}
+		String createdDate = faker.date().past(15000, java.util.concurrent.TimeUnit.DAYS).toInstant().toString();
+		String folderTypeLabel = faker.app().name();
+	    String folderTypeValue = faker.lorem().word();
+	    String folderName = faker.app().name() + "_" + faker.number().digits(3);
+	    String userId = "usr_" + faker.number().digits(5);
+	    String codeColor = faker.color().name();
+	    String flagName = faker.lorem().word();
+	    String aliasName = faker.name().username();
+	    String groupSenderId = "grp_" + faker.number().digits(5);
+	    String roleName = faker.job().position();
+	    String entityId = "ent_" + faker.number().digits(5);
+	    String subject = faker.lorem().sentence(3);
+	    String body = faker.lorem().sentence(6);
+		return "{\n"
+        + "  \"folder\": {\n"
+        + "    \"id\": " + folderId + ",\n"
+        + "    \"folderType\": {\n"
+        + "      \"id\": " + folderTypeId + ",\n"
+        + "      \"label\": \"" + folderTypeLabel + "\",\n"
+        + "      \"value\": \"" + folderTypeValue + "\"\n"
+        + "    },\n"
+        + "    \"folderType_id\": " + folderTypeId + ",\n"
+        + "    \"removed\": false,\n"
+        + "    \"parentFolderId\": " + faker.number().numberBetween(100,9000) + ",\n"
+        + "    \"hasChildren\": true,\n"
+        + "    \"scope\": \"PRIMARY\",\n"
+        + "    \"name\": \"" + folderName + "\",\n"
+        + "    \"nextFolderId\": " + faker.number().numberBetween(1000,9000) + ",\n"
+        + "    \"userId\": \"" + userId + "\"\n"
+        + "  },\n"
+        + "  \"folder_id\": " + folderId + ",\n"
+        + "  \"messageFolder\": {\n"
+        + "    \"id\": " + messageFolderId + ",\n"
+        + "    \"flag\": {\n"
+        + "      \"id\": " + falgId + ",\n"
+        + "      \"codeColor\": \"" + codeColor + "\",\n"
+        + "      \"name\": \"" + flagName + "\"\n"
+        + "    },\n"
+        + "    \"flag_id\": " + falgId + ",\n"
+        + "    \"message\": {\n"
+        + "      \"id\": " + messageId + ",\n"
+        + "      \"sender\": {\n"
+        + "        \"id\": " + senderId + ",\n"
+        + "        \"aliasName\": \"" + aliasName + "\",\n"
+        + "        \"groupSenderId\": \"" + groupSenderId + "\",\n"
+        + "        \"roleName\": \"" + roleName + "\",\n"
+        + "        \"contextId\": " + faker.number().numberBetween(1000,9000) + ",\n"
+        + "        \"entityId\": \"" + entityId + "\",\n"
+        + "        \"type\": \"USER\"\n"
+        + "      },\n"
+        + "      \"sender_id\": " + senderId + ",\n"
+        + "      \"parentMessage\": null,\n"
+        + "      \"message_id\": " + faker.number().numberBetween(1000,9000) + ",\n"
+        + "      \"actionType\": \"NEW\",\n"
+        + "      \"createdDate\": \"" + createdDate + "\",\n"
+        + "      \"statusType\": \"DRAFT\",\n"
+        + "      \"conversationId\": " + faker.number().numberBetween(1000,9000) + ",\n"
+        + "      \"subject\": \"" + subject + "\",\n"
+        + "      \"attachmentsCounter\": " + faker.number().numberBetween(1,10) + ",\n"
+        + "      \"body\": \"" + body + "\"\n"
+        + "    },\n"
+        + "    \"message_id\": " + messageId + ",\n"
+        + "    \"folder\": {\n"
+        + "      \"id\": " + folderId + ",\n"
+        + "      \"folderType\": {\n"
+        + "        \"id\": " +folderTypeId + ",\n"
+        + "        \"label\": \"" + faker.app().name() + "\",\n"
+        + "        \"value\": \"" + faker.lorem().word() + "\"\n"
+        + "      },\n"
+        + "      \"folderType_id\": " +folderTypeId + ",\n"
+        + "      \"removed\": false,\n"
+        + "      \"parentFolderId\": " + faker.number().numberBetween(1000,9000) + ",\n"
+        + "      \"hasChildren\": true,\n"
+        + "      \"scope\": \"EXTERNAL\",\n"
+        + "      \"name\": \"" + faker.app().name() + "_" + faker.number().digits(3) + "\",\n"
+        + "      \"nextFolderId\": " + faker.number().numberBetween(1000,9000) + ",\n"
+        + "      \"userId\": \"" + userId + "\"\n"
+        + "    },\n"
+        + "    \"folder_id\": " + folderId + ",\n"
+        + "    \"toGroupId\": " + faker.number().numberBetween(1000,9000) + ",\n"
+        + "    \"conversationId\": " + faker.number().numberBetween(1000,9000) + ",\n"
+        + "    \"sourceFolderId\": " + faker.number().numberBetween(1000,9000) + ",\n"
+        + "    \"lockedByUserId\": \"" + userId + "\",\n"
+        + "    \"forwardedBy\": \"" + userId + "\",\n"
+        + "    \"foreverRemoved\": false,\n"
+        + "    \"contextId\": " +contextId + ",\n"
+        + "    \"userId\": \"" + userId + "\",\n"
+        + "    \"subjectConversationId\": " + faker.number().numberBetween(1000,9000) + ",\n"
+        + "    \"forwardDate\": \"" + createdDate + "\",\n"
+        + "    \"inOutType\": \"IN\",\n"
+        + "    \"createdDate\": \"" + createdDate + "\",\n"
+        + "    \"removed\": false,\n"
+        + "    \"isLocked\": false,\n"
+        + "    \"roleName\": \"" + roleName + "\",\n"
+        + "    \"wasRead\": true\n"
+        + "  },\n"
+        + "  \"messageFolder_id\": " + messageFolderId + ",\n"
+        + "  \"conversationStatusType\": \"UNREAD\",\n"
+        + "  \"createdDate\": \"" + createdDate + "\",\n"
+        + "  \"removed\": false,\n"
+        + "  \"unreadMessages\": " + faker.number().numberBetween(1,9000) + ",\n"
+        + "  \"conversationId\": " + faker.number().numberBetween(1000,9000) + ",\n"
+        + "  \"messageCounter\": " + faker.number().numberBetween(1,9000) + ",\n"
+        + "  \"subjectConversationId\": " + faker.number().numberBetween(1000,9000) + "\n"
+        + "}";
+}
 
 	public static String generateUserFolderJson() {
 
@@ -404,7 +987,7 @@ public class DataCreate {
                 "}";
     }
 	
-	public static String generateCustomTemplateJson(int messageId) {
+	public static String generateCustomTemplateJson(int messageId, int senderId, int contextId) {
 
         String identifier = "macro_" + faker.number().digits(5);
         int position = faker.number().numberBetween(1, 10000);
@@ -413,7 +996,7 @@ public class DataCreate {
                 "Order delay apology",
                 "Password reset help",
                 "Payment failed response",
-                "Account verification message",
+                "Account verifzication message",
                 "Delivery update notice",
                 "Refund confirmation",
                 "Welcome message",
@@ -435,25 +1018,55 @@ public class DataCreate {
         );
 
         String type=faker.options().option("MACRO","MICRO","NANO");
-
-        return "{\n" +
-                "  \"message\": { \"id\": " + messageId + " },\n" +
-                "  \"identifier\": \"" + identifier + "\",\n" +
-                "  \"largeContent\": \"" + largeContent.replace("\"","") + "\",\n" +
-                "  \"position\": " + position + ",\n" +
-                "  \"smallContent\": \"" + smallContent.replace("\"","") + "\",\n" +
-                "  \"type\": \""+ type + "\",\n" +
-                "  \"mediumContent\": \"" + mediumContent.replace("\"","") + "\"\n" +
-                "}";
-    }
-
+        String createdDate = faker.date().past(15000, java.util.concurrent.TimeUnit.DAYS).toInstant().toString();
+        
+        String aliasName = faker.name().username();
+        String groupSenderId = "grp_" + faker.number().digits(5);
+        String roleName = faker.job().position();
+        String entityId = "ent_" + faker.number().digits(5);
+        String subject = faker.lorem().sentence(3);
+        String body = faker.lorem().sentence(8);
+        return "{\n"
+        + "  \"message\": {\n"
+        + "    \"id\": " + messageId + ",\n"
+        + "    \"sender\": {\n"
+        + "      \"id\": " + senderId + ",\n"
+        + "      \"aliasName\": \"" + aliasName + "\",\n"
+        + "      \"groupSenderId\": \"" + groupSenderId + "\",\n"
+        + "      \"roleName\": \"" + roleName + "\",\n"
+        + "      \"contextId\": " + contextId + ",\n"
+        + "      \"entityId\": \"" + entityId + "\",\n"
+        + "      \"type\": \"GROUP\"\n"
+        + "    },\n"
+        + "    \"sender_id\": " + senderId + ",\n"
+        + "    \"parentMessage\": null,\n"
+        + "    \"message_id\": " + messageId + ",\n"
+        + "    \"actionType\": \"REPLY\",\n"
+        + "    \"createdDate\": \"" + createdDate + "\",\n"
+        + "    \"statusType\": \"DRAFT\",\n"
+        + "    \"conversationId\": " + faker.number().numberBetween(1000,9000) + ",\n"
+        + "    \"subject\": \"" + subject + "\",\n"
+        + "    \"attachmentsCounter\": " + faker.number().numberBetween(1,10) + ",\n"
+        + "    \"body\": \"" + body + "\"\n"
+        + "  },\n"
+        + "  \"message_id\": " + messageId + ",\n"
+        + "  \"identifier\": \"" + identifier + "\",\n"
+        + "  \"largeContent\": \"" + largeContent + "\",\n"
+        + "  \"createdDate\": \"" + createdDate + "\",\n"
+        + "  \"position\": " + faker.number().numberBetween(1,9000) + ",\n"
+        + "  \"smallContent\": \"" + smallContent + "\",\n"
+        + "  \"type\": \""+ type+ "\",\n"
+        + "  \"mediumContent\": \"" + mediumContent + "\"\n"
+        + "}";
+}
 	public static void main(String[] args) {
-//		System.out.println(generateTenantJson());
+//		System.out.println(generateTransactionValuePUTJson(1,2));
+		System.out.println(generateReferenceLastOpenMessageJson(1,2,3,4,5,6));
 //		System.out.println(generateSubjectConversationsJson(1));
 //		System.out.println(generateMetadataValueJson(1));
 //		System.out.println(generateMessageFolderJson(3,5,4));
 
 //		System.out.println(generateUserConversationJson(22, 13, 7));
-		System.out.println(generateCustomTemplateJson(1));
+//		System.out.println(generateCustomTemplateJson(1));
 	}
 }

@@ -120,7 +120,12 @@ public class Stepdefinitions {
 
 	        try (Connection conn = DriverManager.getConnection(JDBC_URL, DB_USER, DB_PASS);
 	             Statement stmt = conn.createStatement();
-	             ResultSet rs = stmt.executeQuery("SELECT * FROM `" + DB_NAME + "`.`" + tableName + "` LIMIT 1000")) {
+//	             ResultSet rs = stmt.executeQuery("SELECT * FROM `" + DB_NAME + "`.`" + tableName + "` LIMIT 1000"))
+	        		ResultSet rs = stmt.executeQuery(
+	        			    "SELECT * FROM (" +
+	        			    "SELECT * FROM `" + DB_NAME + "`.`" + tableName + "` ORDER BY id DESC LIMIT 5" +
+	        			    ") AS lastFive ORDER BY id ASC"
+	        			)){
 
 	            ResultSetMetaData meta = rs.getMetaData();
 	            int colCount = meta.getColumnCount();
@@ -230,7 +235,13 @@ public class Stepdefinitions {
 //	                
 	            case "generateTransactionValue":
 	                requestBody = DataCreate.generateTransactionValueJson(
-	                        Integer.parseInt(EntityContext.get("transaction_key")));
+	                        Integer.parseInt(EntityContext.get("transaction_key")),
+	                        Integer.parseInt(EntityContext.get("context")));
+	                break;
+	            case "generateTransactionValuePUT":
+	                requestBody = DataCreate.generateTransactionValuePUTJson(
+	                        Integer.parseInt(EntityContext.get("transaction_key")),
+	                        Integer.parseInt(EntityContext.get("context")));
 	                break;
 //
 	            case "generateFolder":
@@ -240,8 +251,12 @@ public class Stepdefinitions {
 //
 	            case "generateFolderRole":
 	                requestBody = DataCreate.generateFolderRoleJson(
-	                        Integer.parseInt(EntityContext.get("Folder")));
+	                        Integer.parseInt(EntityContext.get("Folder")),
+	                        Integer.parseInt(EntityContext.get("folder_type")));
 	                break;
+
+	         
+	                
 	                
 	            case "generateSender":
 	                requestBody = DataCreate.generateSendersJson(
@@ -265,7 +280,8 @@ public class Stepdefinitions {
 	                
 	            case "generateMetadataValue":
 	                requestBody = DataCreate.generateMetadataValueJson(
-	                		Integer.parseInt(EntityContext.get("metadata_key")));
+	                		Integer.parseInt(EntityContext.get("metadata_key")),
+	                		Integer.parseInt(EntityContext.get("Context")));
 	                break;
 	                
 	            case "generateActivityValue":
@@ -276,12 +292,20 @@ public class Stepdefinitions {
 	            case "generateActivityAction":
 	                requestBody = DataCreate.generateActivityActionJson(
 	                		Integer.parseInt(EntityContext.get("activity_value")),
-	                		Integer.parseInt(EntityContext.get("metadata_value")));
+	                		Integer.parseInt(EntityContext.get("metadata_value")),
+	                		Integer.parseInt(EntityContext.get("activity_type")),
+	                		Integer.parseInt(EntityContext.get("metadata_key")),
+	                		Integer.parseInt(EntityContext.get("Context")));
 	                break;
 	                
 	            case "generateActivityUser":
 	                requestBody = DataCreate.generateActivityUserJson(
-	                		Integer.parseInt(EntityContext.get("activity_action")));
+	                		Integer.parseInt(EntityContext.get("activity_action")),
+	                		Integer.parseInt(EntityContext.get("activity_value")),
+	                		Integer.parseInt(EntityContext.get("activity_type")),
+	                		Integer.parseInt(EntityContext.get("Context")),
+	                		Integer.parseInt(EntityContext.get("metadata_value")),
+	                		Integer.parseInt(EntityContext.get("metadata_key")));
 	                break;
 
 	                
@@ -294,7 +318,10 @@ public class Stepdefinitions {
 	                requestBody = DataCreate.generateMessageFolderJson(
 	                		Integer.parseInt(EntityContext.get("flag")),
 	                		Integer.parseInt(EntityContext.get("message")),
-	                		Integer.parseInt(EntityContext.get("folder")));
+	                		Integer.parseInt(EntityContext.get("folder")),
+	                		Integer.parseInt(EntityContext.get("sender")),
+	                		Integer.parseInt(EntityContext.get("Context")),
+	                		Integer.parseInt(EntityContext.get("folder_type")));
 	                break;
 	                
 	            case "generateMessageLocking":
@@ -310,12 +337,15 @@ public class Stepdefinitions {
 	                
 	            case "generateMetadataMessageData":
 	                requestBody = DataCreate.generateMetadataMessageDataJson(
-	                		Integer.parseInt(EntityContext.get("metadata_value")));
+	                		Integer.parseInt(EntityContext.get("metadata_value")),
+	                		Integer.parseInt(EntityContext.get("metadata_key")),
+	                		Integer.parseInt(EntityContext.get("Context")));
 	                break;
 	                
 	            case "generateRecentFolder":
 	                requestBody = DataCreate.generateRecentFolderJson(
-	                		Integer.parseInt(EntityContext.get("folder")));
+	                		Integer.parseInt(EntityContext.get("folder")),
+	                		Integer.parseInt(EntityContext.get("folder_type")));
 	                break;
 	                
 	            case "generateRecipient":
@@ -327,7 +357,11 @@ public class Stepdefinitions {
 	            case "generateReferenceLastOpenMessage":
 	                requestBody = DataCreate.generateReferenceLastOpenMessageJson(
 	                		Integer.parseInt(EntityContext.get("folder")),
-	                		Integer.parseInt(EntityContext.get("message_folder")));
+	                		Integer.parseInt(EntityContext.get("folder_type")),
+	                		Integer.parseInt(EntityContext.get("message_folder")),
+	                		Integer.parseInt(EntityContext.get("flag")),
+	                		Integer.parseInt(EntityContext.get("message")),
+	                		Integer.parseInt(EntityContext.get("sender")));
 	                break;
 	                
 	            case "generateRelevantMetadata":
@@ -339,19 +373,29 @@ public class Stepdefinitions {
 	            case "generateTransactionMessageData":
 	                requestBody = DataCreate.generateTransactionMessageDataJson(
 	                		Integer.parseInt(EntityContext.get("transaction_value")),
-	                		Integer.parseInt(EntityContext.get("message")));
+	                		Integer.parseInt(EntityContext.get("message")),
+	                		Integer.parseInt(EntityContext.get("transaction_key")),
+	                		Integer.parseInt(EntityContext.get("Context")),
+	                		Integer.parseInt(EntityContext.get("sender")));
 	                break;
 	                
 	            case "generateUserConversation":
 	                requestBody = DataCreate.generateUserConversationJson(
 	                		Integer.parseInt(EntityContext.get("folder")),
 	                		Integer.parseInt(EntityContext.get("message_folder")),
-	                		Integer.parseInt(EntityContext.get("Conversation")));
+	                		Integer.parseInt(EntityContext.get("Conversation")),
+	                		Integer.parseInt(EntityContext.get("folder_type")),
+	                		Integer.parseInt(EntityContext.get("message")),
+	                		Integer.parseInt(EntityContext.get("flag")),
+	                		Integer.parseInt(EntityContext.get("sender")),
+	                		Integer.parseInt(EntityContext.get("Context")));
 	                break;
 	                
 	            case "generateCustomTemplate":
 	                requestBody = DataCreate.generateCustomTemplateJson(
-	                		Integer.parseInt(EntityContext.get("message")));
+	                		Integer.parseInt(EntityContext.get("message")),
+	                		Integer.parseInt(EntityContext.get("sender")),
+	                		Integer.parseInt(EntityContext.get("Context")));
 	                break;
 
 	            default:
@@ -440,7 +484,7 @@ public class Stepdefinitions {
 	    }
 	    // ---------------- ASSERTIONS ----------------
 	    @Then("The response status code should be {int}")
-	    public void the_response_status_code_should_be(Integer statusCode) {
+	    public void ActivityAction(Integer statusCode) {
 	        assertEquals("Unexpected status code. Response: " + response.getBody().asString(), statusCode.intValue(),
 	                response.getStatusCode());
 	    }

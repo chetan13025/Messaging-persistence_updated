@@ -1,164 +1,48 @@
 -------------------------------------------------------------------------------
 Test set: runners.EndtoEndRunner
 -------------------------------------------------------------------------------
-Tests run: 286, Failures: 28, Errors: 0, Skipped: 0, Time elapsed: 675.7 s <<< FAILURE! -- in runners.EndtoEndRunner
-GroupUser API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 2.651 s <<< FAILURE!
-java.lang.AssertionError: ❌ PATH ID (6) does NOT match RESPONSE ID (7)
-	at Messaging_persistence.Stepdefinitions.validatePathIdVsResponseId(Stepdefinitions.java:174)
-	at Messaging_persistence.Stepdefinitions.validate_path_id_for_method(Stepdefinitions.java:490)
-	at ✽.Validate path id for "PATCH"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/07_groupuser.feature:36)
-
-ScopeConfiguration API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 2.609 s <<< FAILURE!
-java.lang.AssertionError: ❌ PATH ID (6) does NOT match RESPONSE ID (7)
-	at Messaging_persistence.Stepdefinitions.validatePathIdVsResponseId(Stepdefinitions.java:174)
-	at Messaging_persistence.Stepdefinitions.validate_path_id_for_method(Stepdefinitions.java:490)
-	at ✽.Validate path id for "PATCH"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/08_scopeconfiguration.feature:36)
-
-TransactionKey API testing.To verify that after DELETE request data should get removed from DataBase -- Time elapsed: 0.622 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"BAD_REQUEST","statusCode":400,"timestamp":"2026-02-16T09:45:36.387Z","errorDescription":"Cannot delete or update a parent row: a foreign key constraint fails (`messaging_persistence_piqa`.`transaction_key`, CONSTRAINT `FKmt5o195mx8irfmabjjpo8my83` FOREIGN KEY (`context_id`) REFERENCES `context` (`id`))","cause":"Cannot delete or update a parent row: a foreign key constraint fails (`messaging_persistence_piqa`.`transaction_key`, CONSTRAINT `FKmt5o195mx8irfmabjjpo8my83` FOREIGN KEY (`context_id`) REFERENCES `context` (`id`))","params":{},"path":"uri=/messaging-persistence/transactionKeys/20"} expected:<204> but was:<400>
+Tests run: 10, Failures: 1, Errors: 6, Skipped: 0, Time elapsed: 5.304 s <<< FAILURE! -- in runners.EndtoEndRunner
+Message API testing.To verify that after POST new Message -- Time elapsed: 0.593 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"BAD_REQUEST","statusCode":400,"timestamp":"2026-03-05T11:53:24.005Z","errorDescription":"JSON parse error: Cannot deserialize value of type `java.util.Date` from String \"2026-03-05 17:23:23.615\": not a valid representation (error: Failed to parse Date value '2026-03-05 17:23:23.615': Cannot parse date \"2026-03-05 17:23:23.615\": while it seems to fit format 'yyyy-MM-dd'T'HH:mm:ss.SSSX', parsing fails (leniency? null))","cause":"JSON parse error: Cannot deserialize value of type `java.util.Date` from String \"2026-03-05 17:23:23.615\": not a valid representation (error: Failed to parse Date value '2026-03-05 17:23:23.615': Cannot parse date \"2026-03-05 17:23:23.615\": while it seems to fit format 'yyyy-MM-dd'T'HH:mm:ss.SSSX', parsing fails (leniency? null))","params":{},"path":"uri=/messaging-persistence/messages"} expected:<201> but was:<400>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
-	at Messaging_persistence.Stepdefinitions.the_response_status_code_should_be(Stepdefinitions.java:444)
-	at ✽.The response status code should be 204(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/09_transactionkey.feature:47)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 201(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/22_message.feature:19)
 
-TransactionValue  API testing.To verify that after DELETE request data should get removed from DataBase -- Time elapsed: 0.574 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"BAD_REQUEST","statusCode":400,"timestamp":"2026-02-16T09:45:55.391Z","errorDescription":"Cannot delete or update a parent row: a foreign key constraint fails (`messaging_persistence_piqa`.`transaction_value`, CONSTRAINT `FKj199m84ng9df36tyn6f700hsx` FOREIGN KEY (`transaction_key_id`) REFERENCES `transaction_key` (`id`))","cause":"Cannot delete or update a parent row: a foreign key constraint fails (`messaging_persistence_piqa`.`transaction_value`, CONSTRAINT `FKj199m84ng9df36tyn6f700hsx` FOREIGN KEY (`transaction_key_id`) REFERENCES `transaction_key` (`id`))","params":{},"path":"uri=/messaging-persistence/transactionValues/16"} expected:<204> but was:<400>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:647)
-	at Messaging_persistence.Stepdefinitions.the_response_status_code_should_be(Stepdefinitions.java:444)
-	at ✽.The response status code should be 204(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/10_transactionvalue.feature:51)
+Message API testing.To  verify that GET with ID fetched correct data -- Time elapsed: 0.009 s <<< ERROR!
+java.lang.RuntimeException: No ID stored for: message
+	at core.EntityContext.get(EntityContext.java:16)
+	at Messaging_persistence.Stepdefinitions.i_send_request_to_endpoint(Stepdefinitions.java:420)
+	at ✽.I send a "GETWITHID" request to endpoint "/messages"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/22_message.feature:30)
 
-MetadataKey API testing.To verify that after DELETE requet data should get removed in DataBase -- Time elapsed: 0.571 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"BAD_REQUEST","statusCode":400,"timestamp":"2026-02-16T09:48:03.022Z","errorDescription":"Cannot delete or update a parent row: a foreign key constraint fails (`messaging_persistence_piqa`.`metadata_key`, CONSTRAINT `FK5csm6q6ch0eu8jyecebpuv2fy` FOREIGN KEY (`context_id`) REFERENCES `context` (`id`))","cause":"Cannot delete or update a parent row: a foreign key constraint fails (`messaging_persistence_piqa`.`metadata_key`, CONSTRAINT `FK5csm6q6ch0eu8jyecebpuv2fy` FOREIGN KEY (`context_id`) REFERENCES `context` (`id`))","params":{},"path":"uri=/messaging-persistence/metadataKeys/41"} expected:<204> but was:<400>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:647)
-	at Messaging_persistence.Stepdefinitions.the_response_status_code_should_be(Stepdefinitions.java:444)
-	at ✽.The response status code should be 204(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/16_metadatakey.feature:49)
+Message API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 0.005 s <<< ERROR!
+java.lang.RuntimeException: No ID stored for: message
+	at core.EntityContext.get(EntityContext.java:16)
+	at Messaging_persistence.Stepdefinitions.i_send_request_to_endpoint(Stepdefinitions.java:420)
+	at ✽.I send a "PUT" request to endpoint "/messages"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/22_message.feature:36)
 
-MetadataValue API testing.To verify that creating new MetadataValue -- Time elapsed: 4.650 s <<< FAILURE!
-java.lang.AssertionError: API ↔ DB validation failed.
-	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
-	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "metadata_value" excludingEverywhere "metadataKey.context,metadataKey.keyValue,metadataKey.metadataValueId,metadataMessageDataId,activityActionId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/17_metadatavalue.feature:19)
+Message API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 0.005 s <<< ERROR!
+java.lang.RuntimeException: No ID stored for: message
+	at core.EntityContext.get(EntityContext.java:16)
+	at Messaging_persistence.Stepdefinitions.i_send_request_to_endpoint(Stepdefinitions.java:420)
+	at ✽.I send a "PATCH" request to endpoint "/messages"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/22_message.feature:44)
 
-MetadataValue API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 4.654 s <<< FAILURE!
-java.lang.AssertionError: API ↔ DB validation failed.
-	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
-	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "metadata_value" excludingEverywhere "metadataKey.context,metadataKey.keyValue,metadataKey.metadataValueId,metadataMessageDataId,activityActionId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/17_metadatavalue.feature:34)
+Message API testing.To  verify that after DELETE request data should get removed from DataBase -- Time elapsed: 0.004 s <<< ERROR!
+java.lang.RuntimeException: No ID stored for: message
+	at core.EntityContext.get(EntityContext.java:16)
+	at Messaging_persistence.Stepdefinitions.i_send_request_to_endpoint(Stepdefinitions.java:420)
+	at ✽.I send a "DELETE" request to endpoint "/messages"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/22_message.feature:51)
 
-MetadataValue API testing.To verify that after DELETE request data should get removed from DataBase -- Time elapsed: 0.580 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"BAD_REQUEST","statusCode":400,"timestamp":"2026-02-16T09:48:20.106Z","errorDescription":"Cannot delete or update a parent row: a foreign key constraint fails (`messaging_persistence_piqa`.`metadata_value`, CONSTRAINT `FKtgvoiogtgkj40u30ojpj2wp5q` FOREIGN KEY (`metadata_key_id`) REFERENCES `metadata_key` (`id`))","cause":"Cannot delete or update a parent row: a foreign key constraint fails (`messaging_persistence_piqa`.`metadata_value`, CONSTRAINT `FKtgvoiogtgkj40u30ojpj2wp5q` FOREIGN KEY (`metadata_key_id`) REFERENCES `metadata_key` (`id`))","params":{},"path":"uri=/messaging-persistence/metadataValues/28"} expected:<204> but was:<400>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:647)
-	at Messaging_persistence.Stepdefinitions.the_response_status_code_should_be(Stepdefinitions.java:444)
-	at ✽.The response status code should be 204(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/17_metadatavalue.feature:46)
+Message API testing.To  verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.004 s <<< ERROR!
+java.lang.RuntimeException: No ID stored for: message
+	at core.EntityContext.get(EntityContext.java:16)
+	at Messaging_persistence.Stepdefinitions.i_send_request_to_endpoint(Stepdefinitions.java:420)
+	at ✽.I send a "GETWITHID" request to endpoint "/messages"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/22_message.feature:56)
 
-ActivityAction API testing.To verify that creating ActivityAction -- Time elapsed: 4.674 s <<< FAILURE!
-java.lang.AssertionError: API ↔ DB validation failed.
-	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
-	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "activity_action" excludingEverywhere "activityValue.activityType,activityValue.isOnlyUserId,activityValue.value,activityValue.activityActionId,metadataValue.metadataKey,metadataValue.metadataDate,metadataValue.parentValueId,metadataValue.value,metadataValue.metadataMessageDataId,metadataValue.activityActionId,activityUserId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/20_activityaction.feature:36)
-
-ActivityAction API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 4.804 s <<< FAILURE!
-java.lang.AssertionError: API ↔ DB validation failed.
-	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
-	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "activity_action" excludingEverywhere "activityValue.activityType,activityValue.isOnlyUserId,activityValue.value,activityValue.activityActionId,metadataValue.metadataKey,metadataValue.metadataDate,metadataValue.parentValueId,metadataValue.value,metadataValue.metadataMessageDataId,metadataValue.activityActionId,activityUserId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/20_activityaction.feature:51)
-
-ActivityUser API testing.To verify that creating new ActivityUser -- Time elapsed: 4.762 s <<< FAILURE!
-java.lang.AssertionError: API ↔ DB validation failed.
-	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
-	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "activity_user" excludingEverywhere "activityAction.activityValue,activityAction.metadataValue,activityAction.identifier,activityAction.isCurrent,activityAction.label,activityAction.actionDate,activityAction.activityUserId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/21_activityuser.feature:42)
-
-ActivityUser API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 4.744 s <<< FAILURE!
-java.lang.AssertionError: API ↔ DB validation failed.
-	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
-	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "activity_user" excludingEverywhere "activityAction.activityValue,activityAction.metadataValue,activityAction.identifier,activityAction.isCurrent,activityAction.label,activityAction.actionDate,activityAction.activityUserId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/21_activityuser.feature:57)
-
-Message API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 0.572 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"BAD_REQUEST","statusCode":400,"timestamp":"2026-02-16T09:49:53.734Z","errorDescription":"Duplicate entry '80' for key 'message.UKk81nqbpioukiiytg4awpgbmeq'","cause":"Duplicate entry '80' for key 'message.UKk81nqbpioukiiytg4awpgbmeq'","params":{},"path":"uri=/messaging-persistence/messages/65"} expected:<200> but was:<400>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:647)
-	at Messaging_persistence.Stepdefinitions.the_response_status_code_should_be(Stepdefinitions.java:444)
-	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/22_message.feature:39)
-
-MessageFolder API testing.To verify that creating new MessageFolder -- Time elapsed: 4.691 s <<< FAILURE!
-java.lang.AssertionError: API ↔ DB validation failed.
-	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
-	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "message_folder" excludingEverywhere "flag.codeColor,flag.name,flag.messageFolderId,message.sender,message.messageId,message.actionType,message.createdDate,message.statusType,message.conversationId,message.subject,message.attachmentsCounter,message.body,message.transactionMessageDataId,message.customTemplateId,message.messageFolderId,folder.folderType,folder.removed,folder.parentFolderId,folder.hasChildren,folder.scope,folder.name,folder.nextFolderId,folder.userId,folder.folderRoleId,folder.recentFolderId,folder.messageFolderId,folder.referenceLastOpenMessageId,folder.userConversationId,referenceLastOpenMessageId,userConversationId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/23_messagefolder.feature:45)
-
-MessageFolder API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 4.734 s <<< FAILURE!
-java.lang.AssertionError: API ↔ DB validation failed.
-	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
-	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "message_folder" excludingEverywhere "flag.codeColor,flag.name,flag.messageFolderId,message.sender,message.messageId,message.actionType,message.createdDate,message.statusType,message.conversationId,message.subject,message.attachmentsCounter,message.body,message.transactionMessageDataId,message.customTemplateId,message.messageFolderId,folder.folderType,folder.removed,folder.parentFolderId,folder.hasChildren,folder.scope,folder.name,folder.nextFolderId,folder.userId,folder.folderRoleId,folder.recentFolderId,folder.messageFolderId,folder.referenceLastOpenMessageId,folder.userConversationId,referenceLastOpenMessageId,userConversationId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/23_messagefolder.feature:60)
-
-MetadataMessageData API testing.To verify that creating new MetadataMessageData -- Time elapsed: 4.650 s <<< FAILURE!
-java.lang.AssertionError: API ↔ DB validation failed.
-	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
-	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "metadata_message_data" excludingEverywhere "metadataValue.metadataKey,metadataValue.metadataDate,metadataValue.parentValueId,metadataValue.value,metadataValue.metadataMessageDataId,metadataValue.activityActionId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/26_metadatamessagedata.feature:24)
-
-MetadataMessageData API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 4.732 s <<< FAILURE!
-java.lang.AssertionError: API ↔ DB validation failed.
-	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
-	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "metadata_message_data" excludingEverywhere "metadataValue.metadataKey,metadataValue.metadataDate,metadataValue.parentValueId,metadataValue.value,metadataValue.metadataMessageDataId,metadataValue.activityActionId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/26_metadatamessagedata.feature:39)
-
-RecentFolder API testing.To verify that creating new RecentFolder -- Time elapsed: 4.784 s <<< FAILURE!
-java.lang.AssertionError: API ↔ DB validation failed.
-	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
-	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "recent_folder" excludingEverywhere "folder.folderType,folder.removed,folder.parentFolderId,folder.hasChildren,folder.scope,folder.name,folder.nextFolderId,folder.userId,folder.folderRoleId,folder.recentFolderId,folder.messageFolderId,folder.referenceLastOpenMessageId,folder.userConversationId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/27_recentfolder.feature:19)
-
-RecentFolder API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 4.832 s <<< FAILURE!
-java.lang.AssertionError: API ↔ DB validation failed.
-	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
-	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "recent_folder" excludingEverywhere "folder.folderType,folder.removed,folder.parentFolderId,folder.hasChildren,folder.scope,folder.name,folder.nextFolderId,folder.userId,folder.folderRoleId,folder.recentFolderId,folder.messageFolderId,folder.referenceLastOpenMessageId,folder.userConversationId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/27_recentfolder.feature:34)
-
-ReferenceLastOpenMessage API testing.To verify that  creating new ReferenceLastOpenMessage -- Time elapsed: 4.741 s <<< FAILURE!
-java.lang.AssertionError: API ↔ DB validation failed.
-	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
-	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "reference_last_open_message" excludingEverywhere "folder.folderType,folder.removed,folder.parentFolderId,folder.hasChildren,folder.scope,folder.name,folder.nextFolderId,folder.userId,folder.folderRoleId,folder.recentFolderId,folder.messageFolderId,folder.referenceLastOpenMessageId,folder.userConversationId,messageFolder.flag,messageFolder.message,messageFolder.folder,messageFolder.toGroupId,messageFolder.conversationId,messageFolder.sourceFolderId,messageFolder.lockedByUserId,messageFolder.forwardedBy,messageFolder.foreverRemoved,messageFolder.contextId,messageFolder.userId,messageFolder.subjectConversationId,messageFolder.forwardDate,messageFolder.inOutType,messageFolder.createdDate,messageFolder.removed,messageFolder.isLocked,messageFolder.roleName,messageFolder.wasRead,messageFolder.referenceLastOpenMessageId,messageFolder.userConversationId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/29_referencelastopenmessage.feature:45)
-
-ReferenceLastOpenMessage API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 4.683 s <<< FAILURE!
-java.lang.AssertionError: API ↔ DB validation failed.
-	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
-	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "reference_last_open_message" excludingEverywhere "folder.folderType,folder.removed,folder.parentFolderId,folder.hasChildren,folder.scope,folder.name,folder.nextFolderId,folder.userId,folder.folderRoleId,folder.recentFolderId,folder.messageFolderId,folder.referenceLastOpenMessageId,folder.userConversationId,messageFolder.flag,messageFolder.message,messageFolder.folder,messageFolder.toGroupId,messageFolder.conversationId,messageFolder.sourceFolderId,messageFolder.lockedByUserId,messageFolder.forwardedBy,messageFolder.foreverRemoved,messageFolder.contextId,messageFolder.userId,messageFolder.subjectConversationId,messageFolder.forwardDate,messageFolder.inOutType,messageFolder.createdDate,messageFolder.removed,messageFolder.isLocked,messageFolder.roleName,messageFolder.wasRead,messageFolder.referenceLastOpenMessageId,messageFolder.userConversationId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/29_referencelastopenmessage.feature:60)
-
-TransactionMessageData API testing.To verify that creating new TransactionMessageData -- Time elapsed: 4.715 s <<< FAILURE!
-java.lang.AssertionError: API ↔ DB validation failed.
-	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
-	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "transaction_message_data" excludingEverywhere "transactionValue.transactionKey,transactionValue.value,transactionValue.transactionMessageDataId,message.sender,message.messageId,message.actionType,message.createdDate,message.statusType,message.conversationId,message.subject,message.attachmentsCounter,message.body,message.transactionMessageDataId,message.customTemplateId,message.messageFolderId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/31_transactionmessagedata.feature:38)
-
-TransactionMessageData API testing.To verify that afrer PUT request data should get update in DataBase -- Time elapsed: 4.700 s <<< FAILURE!
-java.lang.AssertionError: API ↔ DB validation failed.
-	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
-	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "transaction_message_data" excludingEverywhere "transactionValue.transactionKey,transactionValue.value,transactionValue.transactionMessageDataId,message.sender,message.messageId,message.actionType,message.createdDate,message.statusType,message.conversationId,message.subject,message.attachmentsCounter,message.body,message.transactionMessageDataId,message.customTemplateId,message.messageFolderId" excludeFromRequest "id"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/31_transactionmessagedata.feature:53)
-
-TransactionMessageData API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 0.564 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"BAD_REQUEST","statusCode":400,"timestamp":"2026-02-16T09:52:48.895Z","errorDescription":"Duplicate entry '71' for key 'transaction_message_data.UKakh9drsr0tnf59grli0no3x2n'","cause":"Duplicate entry '71' for key 'transaction_message_data.UKakh9drsr0tnf59grli0no3x2n'","params":{},"path":"uri=/messaging-persistence/transactionMessageDatas/9"} expected:<200> but was:<400>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:647)
-	at Messaging_persistence.Stepdefinitions.the_response_status_code_should_be(Stepdefinitions.java:444)
-	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/31_transactionmessagedata.feature:58)
-
-UserConversation API testing.To verify that creating new UserConversation -- Time elapsed: 4.710 s <<< FAILURE!
-java.lang.AssertionError: API ↔ DB validation failed.
-	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
-	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "user_conversation" excludingEverywhere "folder.folderType,folder.removed,folder.parentFolderId,folder.hasChildren,folder.scope,folder.name,folder.nextFolderId,folder.userId,folder.folderRoleId,folder.recentFolderId,folder.messageFolderId,folder.referenceLastOpenMessageId,folder.userConversationId,messageFolder.flag,messageFolder.message,messageFolder.folder,messageFolder.toGroupId,messageFolder.conversationId,messageFolder.sourceFolderId,messageFolder.lockedByUserId,messageFolder.forwardedBy,messageFolder.foreverRemoved,messageFolder.contextId,messageFolder.userId,messageFolder.subjectConversationId,messageFolder.forwardDate,messageFolder.inOutType,messageFolder.createdDate,messageFolder.removed,messageFolder.isLocked,messageFolder.roleName,messageFolder.wasRead,messageFolder.referenceLastOpenMessageId,messageFolder.userConversationId" excludeFromRequest "id,createdDate,removed"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/32_userconversation.feature:51)
-
-UserConversation API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 4.733 s <<< FAILURE!
-java.lang.AssertionError: API ↔ DB validation failed.
-	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
-	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "user_conversation" excludingEverywhere "folder.folderType,folder.removed,folder.parentFolderId,folder.hasChildren,folder.scope,folder.name,folder.nextFolderId,folder.userId,folder.folderRoleId,folder.recentFolderId,folder.messageFolderId,folder.referenceLastOpenMessageId,folder.userConversationId,messageFolder.flag,messageFolder.message,messageFolder.folder,messageFolder.toGroupId,messageFolder.conversationId,messageFolder.sourceFolderId,messageFolder.lockedByUserId,messageFolder.forwardedBy,messageFolder.foreverRemoved,messageFolder.contextId,messageFolder.userId,messageFolder.subjectConversationId,messageFolder.forwardDate,messageFolder.inOutType,messageFolder.createdDate,messageFolder.removed,messageFolder.isLocked,messageFolder.roleName,messageFolder.wasRead,messageFolder.referenceLastOpenMessageId,messageFolder.userConversationId" excludeFromRequest "id,createdDate,removed"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/32_userconversation.feature:66)
-
-CustomTemplate API testing.To verify that creating new Customtemplate -- Time elapsed: 4.652 s <<< FAILURE!
-java.lang.AssertionError: API ↔ DB validation failed.
-	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
-	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "custom_template" excludingEverywhere "messagesender,messagemessageid,messageactiontype,messagecreateddate,messagestatustype,messageconversationid,messagesubject,messageattachmentscounter,messagebody,messagetransactionmessagedataid,messagecustomtemplateid,messagemessagefolderid" excludeFromRequest "id,createddate"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/36_customtemplate.feature:27)
-
-CustomTemplate API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 4.715 s <<< FAILURE!
-java.lang.AssertionError: API ↔ DB validation failed.
-	at Messaging_persistence.Stepdefinitions.validate_api_db_with_excludes_and_fail(Stepdefinitions.java:472)
-	at ✽.Validate API DB for db "messaging_persistence_piqa" collection "custom_template" excludingEverywhere "messagesender,messagemessageid,messageactiontype,messagecreateddate,messagestatustype,messageconversationid,messagesubject,messageattachmentscounter,messagebody,messagetransactionmessagedataid,messagecustomtemplateid,messagemessagefolderid" excludeFromRequest "id,createddate"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/36_customtemplate.feature:44)
+Message API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.004 s <<< ERROR!
+java.lang.RuntimeException: No ID stored for: message
+	at core.EntityContext.get(EntityContext.java:16)
+	at Messaging_persistence.Stepdefinitions.i_send_request_to_endpoint(Stepdefinitions.java:420)
+	at ✽.I send a "PUT" request to endpoint "/messages"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/22_message.feature:62)
 
