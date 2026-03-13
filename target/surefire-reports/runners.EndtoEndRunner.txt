@@ -1,48 +1,676 @@
 -------------------------------------------------------------------------------
 Test set: runners.EndtoEndRunner
 -------------------------------------------------------------------------------
-Tests run: 10, Failures: 1, Errors: 6, Skipped: 0, Time elapsed: 5.304 s <<< FAILURE! -- in runners.EndtoEndRunner
-Message API testing.To verify that after POST new Message -- Time elapsed: 0.593 s <<< FAILURE!
-java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"BAD_REQUEST","statusCode":400,"timestamp":"2026-03-05T11:53:24.005Z","errorDescription":"JSON parse error: Cannot deserialize value of type `java.util.Date` from String \"2026-03-05 17:23:23.615\": not a valid representation (error: Failed to parse Date value '2026-03-05 17:23:23.615': Cannot parse date \"2026-03-05 17:23:23.615\": while it seems to fit format 'yyyy-MM-dd'T'HH:mm:ss.SSSX', parsing fails (leniency? null))","cause":"JSON parse error: Cannot deserialize value of type `java.util.Date` from String \"2026-03-05 17:23:23.615\": not a valid representation (error: Failed to parse Date value '2026-03-05 17:23:23.615': Cannot parse date \"2026-03-05 17:23:23.615\": while it seems to fit format 'yyyy-MM-dd'T'HH:mm:ss.SSSX', parsing fails (leniency? null))","params":{},"path":"uri=/messaging-persistence/messages"} expected:<201> but was:<400>
+Tests run: 358, Failures: 84, Errors: 0, Skipped: 0, Time elapsed: 609.8 s <<< FAILURE! -- in runners.EndtoEndRunner
+Tenant API testing.To verify that GET with ID fetched Correct data (Which is already deleted) -- Time elapsed: 0.559 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:48:11.133Z","errorDescription":"Entity with id 6 not found","cause":"Entity with id 6 not found","params":{},"path":"uri=/messaging-persistence/tenants/6"} expected:<200> but was:<404>
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.failNotEquals(Assert.java:835)
 	at org.junit.Assert.assertEquals(Assert.java:647)
 	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
-	at ✽.The response status code should be 201(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/22_message.feature:19)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/01_tenant.feature:45)
 
-Message API testing.To  verify that GET with ID fetched correct data -- Time elapsed: 0.009 s <<< ERROR!
-java.lang.RuntimeException: No ID stored for: message
-	at core.EntityContext.get(EntityContext.java:16)
-	at Messaging_persistence.Stepdefinitions.i_send_request_to_endpoint(Stepdefinitions.java:420)
-	at ✽.I send a "GETWITHID" request to endpoint "/messages"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/22_message.feature:30)
+Tenant API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.543 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:48:11.686Z","errorDescription":"Entity with id 6 not found","cause":"Entity with id 6 not found","params":{},"path":"uri=/messaging-persistence/tenants/6"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/01_tenant.feature:51)
 
-Message API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 0.005 s <<< ERROR!
-java.lang.RuntimeException: No ID stored for: message
-	at core.EntityContext.get(EntityContext.java:16)
-	at Messaging_persistence.Stepdefinitions.i_send_request_to_endpoint(Stepdefinitions.java:420)
-	at ✽.I send a "PUT" request to endpoint "/messages"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/22_message.feature:36)
+Conversation API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.533 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:48:27.136Z","errorDescription":"Entity with id 13 not found","cause":"Entity with id 13 not found","params":{},"path":"uri=/messaging-persistence/conversations/13"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/02_conversation.feature:45)
 
-Message API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 0.005 s <<< ERROR!
-java.lang.RuntimeException: No ID stored for: message
-	at core.EntityContext.get(EntityContext.java:16)
-	at Messaging_persistence.Stepdefinitions.i_send_request_to_endpoint(Stepdefinitions.java:420)
-	at ✽.I send a "PATCH" request to endpoint "/messages"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/22_message.feature:44)
+Conversation API testing.To verify that  after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.531 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:48:27.666Z","errorDescription":"Entity with id 13 not found","cause":"Entity with id 13 not found","params":{},"path":"uri=/messaging-persistence/conversations/13"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/02_conversation.feature:51)
 
-Message API testing.To  verify that after DELETE request data should get removed from DataBase -- Time elapsed: 0.004 s <<< ERROR!
-java.lang.RuntimeException: No ID stored for: message
-	at core.EntityContext.get(EntityContext.java:16)
-	at Messaging_persistence.Stepdefinitions.i_send_request_to_endpoint(Stepdefinitions.java:420)
-	at ✽.I send a "DELETE" request to endpoint "/messages"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/22_message.feature:51)
+ActivityTypes API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.530 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:48:43.048Z","errorDescription":"Entity with id 17 not found","cause":"Entity with id 17 not found","params":{},"path":"uri=/messaging-persistence/activityTypes/17"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/03_activitytype.feature:45)
 
-Message API testing.To  verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.004 s <<< ERROR!
-java.lang.RuntimeException: No ID stored for: message
-	at core.EntityContext.get(EntityContext.java:16)
-	at Messaging_persistence.Stepdefinitions.i_send_request_to_endpoint(Stepdefinitions.java:420)
-	at ✽.I send a "GETWITHID" request to endpoint "/messages"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/22_message.feature:56)
+ActivityTypes API testing.To verify that after PUT request data should get update  in DataBase (Which is already deleted) -- Time elapsed: 0.533 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:48:43.580Z","errorDescription":"Entity with id 17 not found","cause":"Entity with id 17 not found","params":{},"path":"uri=/messaging-persistence/activityTypes/17"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/03_activitytype.feature:51)
 
-Message API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.004 s <<< ERROR!
-java.lang.RuntimeException: No ID stored for: message
-	at core.EntityContext.get(EntityContext.java:16)
-	at Messaging_persistence.Stepdefinitions.i_send_request_to_endpoint(Stepdefinitions.java:420)
-	at ✽.I send a "PUT" request to endpoint "/messages"(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/22_message.feature:62)
+Contexts API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.535 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:48:58.960Z","errorDescription":"Entity with id 85 not found","cause":"Entity with id 85 not found","params":{},"path":"uri=/messaging-persistence/contexts/85"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/04_context.feature:45)
+
+Contexts API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.551 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:48:59.501Z","errorDescription":"Entity with id 85 not found","cause":"Entity with id 85 not found","params":{},"path":"uri=/messaging-persistence/contexts/85"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/04_context.feature:51)
+
+Flags API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.520 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:49:14.942Z","errorDescription":"Entity with id 17 not found","cause":"Entity with id 17 not found","params":{},"path":"uri=/messaging-persistence/flags/17"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/05_flag.feature:45)
+
+Flags API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.526 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:49:15.465Z","errorDescription":"Entity with id 17 not found","cause":"Entity with id 17 not found","params":{},"path":"uri=/messaging-persistence/flags/17"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/05_flag.feature:51)
+
+FolderType API testing.To verify that GET with ID fetched coorect data (Which is already deleted) -- Time elapsed: 0.539 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:49:32.908Z","errorDescription":"Entity with id 29 not found","cause":"Entity with id 29 not found","params":{},"path":"uri=/messaging-persistence/folderTypes/29"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/06_foldertype.feature:46)
+
+FolderType API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.546 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:49:33.447Z","errorDescription":"Entity with id 29 not found","cause":"Entity with id 29 not found","params":{},"path":"uri=/messaging-persistence/folderTypes/29"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/06_foldertype.feature:52)
+
+GroupUser API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.545 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:49:50.822Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/groupUsers/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/07_groupuser.feature:48)
+
+GroupUser API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.546 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:49:51.358Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/groupUsers/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/07_groupuser.feature:54)
+
+ScopeConfiguration API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.535 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:50:08.762Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/scopeConfigurations/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/08_scopeconfiguration.feature:49)
+
+ScopeConfiguration API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.559 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:50:09.314Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/scopeConfigurations/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/08_scopeconfiguration.feature:55)
+
+TransactionKey API testing.To verify that GET with ID fetched correct data  (Which is already deleted) -- Time elapsed: 0.539 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:50:25.356Z","errorDescription":"Entity with id 13 not found","cause":"Entity with id 13 not found","params":{},"path":"uri=/messaging-persistence/transactionKeys/13"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/09_transactionkey.feature:51)
+
+TransactionKey API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.539 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:50:25.895Z","errorDescription":"Entity with id 13 not found","cause":"Entity with id 13 not found","params":{},"path":"uri=/messaging-persistence/transactionKeys/13"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/09_transactionkey.feature:57)
+
+TransactionValue  API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.537 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:50:44.423Z","errorDescription":"Entity with id 9 not found","cause":"Entity with id 9 not found","params":{},"path":"uri=/messaging-persistence/transactionValues/9"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/10_transactionvalue.feature:58)
+
+TransactionValue  API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.527 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:50:44.959Z","errorDescription":"Entity with id 9 not found","cause":"Entity with id 9 not found","params":{},"path":"uri=/messaging-persistence/transactionValues/9"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/10_transactionvalue.feature:64)
+
+Folder API testi ng.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.541 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:51:00.997Z","errorDescription":"Entity with id 25 not found","cause":"Entity with id 25 not found","params":{},"path":"uri=/messaging-persistence/folders/25"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/11_folder.feature:51)
+
+Folder API testi ng.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.551 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:51:01.540Z","errorDescription":"Entity with id 25 not found","cause":"Entity with id 25 not found","params":{},"path":"uri=/messaging-persistence/folders/25"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/11_folder.feature:57)
+
+FolderRole API testing.To verify that GET with ID fetched Correct data (Which is already deleted) -- Time elapsed: 0.535 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:51:18.045Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/folderRoles/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/12_folderrole.feature:57)
+
+FolderRole API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.532 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:51:18.577Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/folderRoles/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/12_folderrole.feature:63)
+
+Sender API testing.T verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.533 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:51:38.471Z","errorDescription":"Entity with id 45 not found","cause":"Entity with id 45 not found","params":{},"path":"uri=/messaging-persistence/senders/45"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/13_sender.feature:53)
+
+Sender API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.528 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:51:39.006Z","errorDescription":"Entity with id 45 not found","cause":"Entity with id 45 not found","params":{},"path":"uri=/messaging-persistence/senders/45"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/13_sender.feature:59)
+
+SenderUser API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.536 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:52:03.314Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/senderUsers/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/14_senderuser.feature:61)
+
+SenderUser API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.528 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:52:03.848Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/senderUsers/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/14_senderuser.feature:67)
+
+SubjectConversation API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.525 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:52:21.772Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/subjectConversations/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/15_subjectconversation.feature:52)
+
+SubjectConversation API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.531 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:52:22.301Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/subjectConversations/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/15_subjectconversation.feature:58)
+
+MetadataKey API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.536 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:52:40.168Z","errorDescription":"Entity with id 25 not found","cause":"Entity with id 25 not found","params":{},"path":"uri=/messaging-persistence/metadataKeys/25"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/16_metadatakey.feature:52)
+
+MetadataKey API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.535 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:52:40.706Z","errorDescription":"Entity with id 25 not found","cause":"Entity with id 25 not found","params":{},"path":"uri=/messaging-persistence/metadataKeys/25"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/16_metadatakey.feature:58)
+
+MetadataValue API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.533 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:52:57.233Z","errorDescription":"Entity with id 17 not found","cause":"Entity with id 17 not found","params":{},"path":"uri=/messaging-persistence/metadataValues/17"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/17_metadatavalue.feature:57)
+
+MetadataValue API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.530 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:52:57.766Z","errorDescription":"Entity with id 17 not found","cause":"Entity with id 17 not found","params":{},"path":"uri=/messaging-persistence/metadataValues/17"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/17_metadatavalue.feature:63)
+
+MetadataGroup API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.530 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:53:13.158Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/metadataGroups/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/18_metadatagroup.feature:45)
+
+MetadataGroup API testing.To verify that after PATCH request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.529 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:53:13.690Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/metadataGroups/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/18_metadatagroup.feature:51)
+
+ActivityValue API testing.To verify that after PUT request  data should get update in DataBase -- Time elapsed: 0.551 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"BAD_REQUEST","statusCode":400,"timestamp":"2026-03-09T12:53:20.251Z","errorDescription":"Duplicate entry 'Rank' for key 'activity_type.UKqgp81x8krsu82xjs4qe91yyga'","cause":"Duplicate entry 'Rank' for key 'activity_type.UKqgp81x8krsu82xjs4qe91yyga'","params":{},"path":"uri=/messaging-persistence/activityValues/13"} expected:<200> but was:<400>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/19_activityvalue.feature:31)
+
+ActivityValue API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 0.538 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"BAD_REQUEST","statusCode":400,"timestamp":"2026-03-09T12:53:20.790Z","errorDescription":"Duplicate entry 'Flexidy' for key 'activity_type.UKqgp81x8krsu82xjs4qe91yyga'","cause":"Duplicate entry 'Flexidy' for key 'activity_type.UKqgp81x8krsu82xjs4qe91yyga'","params":{},"path":"uri=/messaging-persistence/activityValues/13"} expected:<200> but was:<400>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/19_activityvalue.feature:39)
+
+ActivityValue API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.543 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:53:21.840Z","errorDescription":"Entity with id 13 not found","cause":"Entity with id 13 not found","params":{},"path":"uri=/messaging-persistence/activityValues/13"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/19_activityvalue.feature:51)
+
+ActivityValue API testing.To verify that after PUT request  data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.534 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:53:22.385Z","errorDescription":"Entity with id 13 not found","cause":"Entity with id 13 not found","params":{},"path":"uri=/messaging-persistence/activityValues/13"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/19_activityvalue.feature:57)
+
+ActivityAction API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.535 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:53:42.485Z","errorDescription":"Entity with id 9 not found","cause":"Entity with id 9 not found","params":{},"path":"uri=/messaging-persistence/activityActions/9"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/20_activityaction.feature:76)
+
+ActivityAction API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.543 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:53:43.025Z","errorDescription":"Entity with id 9 not found","cause":"Entity with id 9 not found","params":{},"path":"uri=/messaging-persistence/activityActions/9"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/20_activityaction.feature:82)
+
+ActivityUser API testing.To verify that GET wit ID fetched correct data (Which is already deleted) -- Time elapsed: 0.541 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:54:01.697Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/activityUsers/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/21_activityuser.feature:81)
+
+ActivityUser API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.546 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:54:02.256Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/activityUsers/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/21_activityuser.feature:87)
+
+Message API testing.To  verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.526 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:54:19.151Z","errorDescription":"Entity with id 36 not found","cause":"Entity with id 36 not found","params":{},"path":"uri=/messaging-persistence/messages/36"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/22_message.feature:57)
+
+Message API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.539 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:54:19.679Z","errorDescription":"Entity with id 36 not found","cause":"Entity with id 36 not found","params":{},"path":"uri=/messaging-persistence/messages/36"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/22_message.feature:63)
+
+MessageFolder API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 0.553 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"INTERNAL_SERVER_ERROR","statusCode":500,"timestamp":"2026-03-09T12:54:29.212Z","errorDescription":"The request processing has failed because of an unknown error, exception or failure.","params":{},"errors":[{}],"path":"uri=/messaging-persistence/messageFolders/13"} expected:<200> but was:<500>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/23_messagefolder.feature:61)
+
+MessageFolder API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 0.541 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"INTERNAL_SERVER_ERROR","statusCode":500,"timestamp":"2026-03-09T12:54:29.761Z","errorDescription":"The request processing has failed because of an unknown error, exception or failure.","params":{},"errors":[{}],"path":"uri=/messaging-persistence/messageFolders/13"} expected:<200> but was:<500>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/23_messagefolder.feature:69)
+
+MessageFolder API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.535 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:54:30.808Z","errorDescription":"Entity with id 13 not found","cause":"Entity with id 13 not found","params":{},"path":"uri=/messaging-persistence/messageFolders/13"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/23_messagefolder.feature:82)
+
+MessageFolder API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.530 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:54:31.347Z","errorDescription":"Entity with id 13 not found","cause":"Entity with id 13 not found","params":{},"path":"uri=/messaging-persistence/messageFolders/13"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/23_messagefolder.feature:91)
+
+MessageLocking API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.538 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:54:48.331Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/messageLockings/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/24_messagelocking.feature:63)
+
+MessageLocking API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.525 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:54:48.863Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/messageLockings/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/24_messagelocking.feature:69)
+
+MessagingGroup API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.526 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:55:06.766Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/messagingGroups/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/25_messaginggroup.feature:52)
+
+MessagingGroup API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.536 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:55:07.297Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/messagingGroups/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/25_messaginggroup.feature:58)
+
+MetadataMessageData API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.533 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:55:24.363Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/metadataMessageDatas/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/26_metadatamessagedata.feature:63)
+
+MetadataMessageData API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.536 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:55:24.891Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/metadataMessageDatas/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/26_metadatamessagedata.feature:69)
+
+RecentFolder API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.523 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:55:41.430Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/recentFolders/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/27_recentfolder.feature:57)
+
+RecentFolder API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.525 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:55:41.956Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/recentFolders/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/27_recentfolder.feature:63)
+
+Recipient API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.530 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:55:58.936Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/recipients/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/28_recipient.feature:63)
+
+Recipient API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.517 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:55:59.468Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/recipients/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/28_recipient.feature:69)
+
+ReferenceLastOpenMessage API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 0.550 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"INTERNAL_SERVER_ERROR","statusCode":500,"timestamp":"2026-03-09T12:56:11.123Z","errorDescription":"The request processing has failed because of an unknown error, exception or failure.","params":{},"errors":[{}],"path":"uri=/messaging-persistence/referenceLastOpenMessages/5"} expected:<200> but was:<500>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/29_referencelastopenmessage.feature:68)
+
+ReferenceLastOpenMessage API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 0.527 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"INTERNAL_SERVER_ERROR","statusCode":500,"timestamp":"2026-03-09T12:56:11.666Z","errorDescription":"The request processing has failed because of an unknown error, exception or failure.","params":{},"errors":[{}],"path":"uri=/messaging-persistence/referenceLastOpenMessages/5"} expected:<200> but was:<500>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/29_referencelastopenmessage.feature:76)
+
+ReferenceLastOpenMessage API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.516 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:56:12.701Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/referenceLastOpenMessages/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/29_referencelastopenmessage.feature:88)
+
+ReferenceLastOpenMessage API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.521 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:56:13.215Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/referenceLastOpenMessages/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/29_referencelastopenmessage.feature:94)
+
+RelevantMetadata API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.529 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:56:29.616Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/relevantMetadatas/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/30_relevantmetadata.feature:57)
+
+RelevantMetadata API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.539 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:56:30.147Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/relevantMetadatas/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/30_relevantmetadata.feature:63)
+
+TransactionMessageData API testing.To verify that afrer PUT request data should get update in DataBase -- Time elapsed: 0.536 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"INTERNAL_SERVER_ERROR","statusCode":500,"timestamp":"2026-03-09T12:56:40.755Z","errorDescription":"The request processing has failed because of an unknown error, exception or failure.","params":{},"errors":[{}],"path":"uri=/messaging-persistence/transactionMessageDatas/5"} expected:<200> but was:<500>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/31_transactionmessagedata.feature:56)
+
+TransactionMessageData API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 0.535 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"INTERNAL_SERVER_ERROR","statusCode":500,"timestamp":"2026-03-09T12:56:41.296Z","errorDescription":"The request processing has failed because of an unknown error, exception or failure.","params":{},"errors":[{}],"path":"uri=/messaging-persistence/transactionMessageDatas/5"} expected:<200> but was:<500>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/31_transactionmessagedata.feature:64)
+
+TransactionMessageData API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.526 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:56:42.341Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/transactionMessageDatas/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/31_transactionmessagedata.feature:76)
+
+TransactionMessageData API testing.To verify that afrer PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.545 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:56:42.877Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/transactionMessageDatas/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/31_transactionmessagedata.feature:82)
+
+UserConversation API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 0.532 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"INTERNAL_SERVER_ERROR","statusCode":500,"timestamp":"2026-03-09T12:56:57.019Z","errorDescription":"The request processing has failed because of an unknown error, exception or failure.","params":{},"path":"uri=/messaging-persistence/userConversations/5"} expected:<200> but was:<500>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/32_userconversation.feature:75)
+
+UserConversation API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 0.532 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"INTERNAL_SERVER_ERROR","statusCode":500,"timestamp":"2026-03-09T12:56:57.549Z","errorDescription":"The request processing has failed because of an unknown error, exception or failure.","params":{},"path":"uri=/messaging-persistence/userConversations/5"} expected:<200> but was:<500>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/32_userconversation.feature:83)
+
+UserConversation API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.522 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:56:58.593Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/userConversations/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/32_userconversation.feature:95)
+
+UserConversation API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.529 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:56:59.117Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/userConversations/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/32_userconversation.feature:101)
+
+UserFolder API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.514 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:57:14.486Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/userFolders/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/33_userfolder.feature:45)
+
+UserFolder API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.536 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:57:15.015Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/userFolders/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/33_userfolder.feature:51)
+
+WhoReplied API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.570 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:57:30.644Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/whoReplieds/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/34_whoreplied.feature:45)
+
+WhoReplied API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.597 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:57:31.262Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/whoReplieds/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/34_whoreplied.feature:51)
+
+Attachment API testing.To verify that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.521 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:57:46.650Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/attachments/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/35_attachment.feature:45)
+
+Attachment API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.525 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:57:47.173Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/attachments/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/35_attachment.feature:51)
+
+CustomTemplate API testing.To verify that after PUT request data should get update in DataBase -- Time elapsed: 0.542 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"INTERNAL_SERVER_ERROR","statusCode":500,"timestamp":"2026-03-09T12:57:54.764Z","errorDescription":"The request processing has failed because of an unknown error, exception or failure.","params":{},"errors":[{}],"path":"uri=/messaging-persistence/customTemplates/5"} expected:<200> but was:<500>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/36_customtemplate.feature:43)
+
+CustomTemplate API testing.To verify that after PATCH request data should get update in DataBase -- Time elapsed: 0.542 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"INTERNAL_SERVER_ERROR","statusCode":500,"timestamp":"2026-03-09T12:57:55.304Z","errorDescription":"The request processing has failed because of an unknown error, exception or failure.","params":{},"errors":[{}],"path":"uri=/messaging-persistence/customTemplates/5"} expected:<200> but was:<500>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/36_customtemplate.feature:51)
+
+CustomTemplate API testing.To veirfy that GET with ID fetched correct data (Which is already deleted) -- Time elapsed: 0.524 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:57:56.355Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/customTemplates/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/36_customtemplate.feature:63)
+
+CustomTemplate API testing.To verify that after PUT request data should get update in DataBase (Which is already deleted) -- Time elapsed: 0.529 s <<< FAILURE!
+java.lang.AssertionError: Unexpected status code. Response: {"appName":"messaging-persistence","httpStatus":"NOT_FOUND","statusCode":404,"timestamp":"2026-03-09T12:57:56.881Z","errorDescription":"Entity with id 5 not found","cause":"Entity with id 5 not found","params":{},"path":"uri=/messaging-persistence/customTemplates/5"} expected:<200> but was:<404>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at Messaging_persistence.Stepdefinitions.ActivityAction(Stepdefinitions.java:488)
+	at ✽.The response status code should be 200(file:///C:/Users/cpatil/eclipse-workspace/Messaging-Persistence/src/test/resources/features/36_customtemplate.feature:69)
 
